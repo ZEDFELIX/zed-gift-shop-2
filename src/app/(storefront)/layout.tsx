@@ -1,4 +1,5 @@
 import "@/app/storefront-experience.css";
+import "@/app/storefront-redesign.css";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { CartDrawer } from "@/components/cart/CartDrawer";
