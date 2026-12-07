@@ -117,3 +117,86 @@
  .zed-app-shell .zed-cart-page article > a { width: 84px; height: 84px; }
  .zed-app-shell .zed-checkout-page { padding-top: 18px; }
 }
+
+
+/* New catalogue-first storefront. Root navigation lands directly on /shop. */
+.zed-app-shell .zed-shop-page { padding-block: clamp(18px,3vw,42px) 56px; }
+.zed-app-shell .zed-shop-intro {
+  display:flex; align-items:flex-end; justify-content:space-between; gap:24px;
+  padding:clamp(22px,4vw,48px); margin-bottom:24px;
+  border:1px solid var(--zed-line); border-radius:var(--zed-radius-xl);
+  background:linear-gradient(118deg,color-mix(in srgb,var(--zed-burgundy) 96%,#210014),color-mix(in srgb,var(--zed-primary) 80%,var(--zed-burgundy)));
+  color:#fff;
+}
+.zed-app-shell .zed-shop-intro-copy { max-width:720px; }
+.zed-app-shell .zed-shop-kicker { display:inline-block; color:var(--zed-orange); font-size:10px; font-weight:850; letter-spacing:.19em; text-transform:uppercase; }
+.zed-app-shell .zed-shop-intro h1 { margin-top:12px; color:#fff; font-size:clamp(2rem,4.8vw,4.25rem); line-height:.99; letter-spacing:-.055em; }
+.zed-app-shell .zed-shop-intro p { margin-top:13px; max-width:540px; color:rgba(255,255,255,.78); font-size:14px; line-height:1.65; }
+.zed-app-shell .zed-shop-intro-count { display:flex; flex-direction:column; align-items:flex-end; flex:none; color:#fff; }
+.zed-app-shell .zed-shop-intro-count strong { font-size:clamp(2rem,4vw,3.4rem); line-height:1; letter-spacing:-.06em; }
+.zed-app-shell .zed-shop-intro-count span { margin-top:6px; color:rgba(255,255,255,.72); font-size:11px; }
+.zed-app-shell .zed-shop-category-nav { display:flex; gap:8px; overflow-x:auto; padding:2px 0 16px; margin-bottom:12px; scrollbar-width:none; }
+.zed-app-shell .zed-shop-category-nav::-webkit-scrollbar { display:none; }
+.zed-app-shell .zed-shop-category-nav a { display:inline-flex; align-items:center; gap:8px; min-height:39px; flex:none; padding:0 15px; border:1px solid var(--zed-line); border-radius:999px; background:#fff; color:var(--zed-ink); font-size:12px; font-weight:650; white-space:nowrap; transition:background .18s,border-color .18s,color .18s; }
+.zed-app-shell .zed-shop-category-nav a span { color:var(--zed-muted); font-size:10px; }
+.zed-app-shell .zed-shop-category-nav a:hover,.zed-app-shell .zed-shop-category-nav a.is-active { border-color:var(--zed-burgundy); background:var(--zed-burgundy); color:#fff; }
+.zed-app-shell .zed-shop-category-nav a.is-active span,.zed-app-shell .zed-shop-category-nav a:hover span { color:rgba(255,255,255,.72); }
+.zed-app-shell .zed-shop-results { min-width:0; }
+.zed-app-shell .zed-shop-results-bar { display:flex; align-items:flex-end; justify-content:space-between; gap:16px; padding:20px 0 15px; border-bottom:1px solid var(--zed-line); margin-bottom:16px; }
+.zed-app-shell .zed-shop-results-bar h2 { font-size:clamp(1.2rem,2vw,1.65rem); font-weight:800; letter-spacing:-.035em; }
+.zed-app-shell .zed-shop-results-bar p { margin-top:4px; color:var(--zed-muted); font-size:11px; line-height:1.5; }
+.zed-app-shell .zed-shop-results-bar > :last-child { flex:none; }
+.zed-app-shell .zed-collections-page { padding-block:clamp(30px,5vw,64px) 72px; }
+.zed-app-shell .zed-collections-heading { display:flex; align-items:flex-end; justify-content:space-between; gap:24px; padding-bottom:28px; border-bottom:1px solid var(--zed-line); }
+.zed-app-shell .zed-collections-heading h1 { max-width:700px; margin-top:10px; font-size:clamp(2rem,4.5vw,4rem); line-height:1; letter-spacing:-.055em; }
+.zed-app-shell .zed-collections-heading p { margin-top:12px; color:var(--zed-muted); font-size:14px; }
+.zed-app-shell .zed-collections-all-link { display:inline-flex; align-items:center; gap:8px; min-height:42px; padding:0 16px; border-radius:999px; background:var(--zed-burgundy); color:#fff; font-size:12px; font-weight:750; white-space:nowrap; }
+.zed-app-shell .zed-collections-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:22px; padding-top:28px; }
+.zed-app-shell .zed-collection-card { display:block; min-width:0; overflow:hidden; border:1px solid var(--zed-line); border-radius:var(--zed-radius-lg); background:#fff; box-shadow:var(--zed-shadow-card); }
+.zed-app-shell .zed-collection-image { position:relative; aspect-ratio:1.25; overflow:hidden; background:var(--zed-soft); }
+.zed-app-shell .zed-collection-image img { transition:transform .55s ease; }
+.zed-app-shell .zed-collection-card:hover .zed-collection-image img { transform:scale(1.045); }
+.zed-app-shell .zed-collection-index { position:absolute; top:14px; left:14px; display:grid; width:34px; height:34px; place-items:center; border:1px solid rgba(255,255,255,.45); border-radius:50%; background:rgba(35,10,24,.3); color:#fff; font-size:10px; font-weight:750; backdrop-filter:blur(10px); }
+.zed-app-shell .zed-collection-card-copy { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:17px 18px; }
+.zed-app-shell .zed-collection-card-copy h2 { font-size:16px; font-weight:800; letter-spacing:-.025em; }
+.zed-app-shell .zed-collection-card-copy p { margin-top:4px; color:var(--zed-muted); font-size:11px; }
+.zed-app-shell .zed-collection-arrow { display:grid; width:36px; height:36px; flex:none; place-items:center; border-radius:50%; background:var(--zed-soft); color:var(--zed-burgundy); transition:background .2s,color .2s,transform .2s; }
+.zed-app-shell .zed-collection-card:hover .zed-collection-arrow { transform:translate(2px,-2px); background:var(--zed-burgundy); color:#fff; }
+.zed-app-shell .zed-collections-empty { display:grid; justify-items:center; gap:12px; padding:64px 20px; text-align:center; color:var(--zed-muted); }
+.zed-app-shell .zed-collections-empty h2 { color:var(--zed-ink); font-size:20px; font-weight:800; }
+.zed-app-shell .zed-collections-empty p { font-size:13px; }
+.zed-app-shell .zed-collections-empty a { margin-top:8px; padding:12px 20px; border-radius:999px; background:var(--zed-burgundy); color:white; font-size:12px; font-weight:750; }
+.zed-app-shell .zed-wishlist-page { color:var(--zed-body); }
+.zed-app-shell .zed-wishlist-page h2 { color:var(--zed-ink); }
+.zed-app-shell .zed-wishlist-page .zed-product-card { border:1px solid var(--zed-line); border-radius:var(--zed-radius-md); background:#fff; box-shadow:var(--zed-shadow-card); }
+.zed-app-shell .zed-wishlist-page .zed-product-card > a:first-child { background:var(--zed-soft); }
+.zed-app-shell .zed-wishlist-page .zed-product-card > div { padding:14px; }
+.zed-app-shell .zed-wishlist-page a[class*="bg-plum-"] { background:var(--zed-burgundy); color:#fff; }
+.zed-app-shell .zed-wishlist-page button { border-radius:999px; }
+@media (max-width: 767px) {
+  .zed-app-shell .zed-shop-page { padding-top:12px; padding-bottom:36px; }
+  .zed-app-shell .zed-shop-intro { align-items:flex-start; gap:12px; padding:22px 18px; margin-bottom:16px; border-radius:18px; }
+  .zed-app-shell .zed-shop-intro h1 { font-size:clamp(1.85rem,8vw,2.6rem); }
+  .zed-app-shell .zed-shop-intro p { margin-top:9px; font-size:12px; }
+  .zed-app-shell .zed-shop-intro-count { align-items:flex-end; padding-top:18px; }
+  .zed-app-shell .zed-shop-intro-count strong { font-size:1.7rem; }
+  .zed-app-shell .zed-shop-intro-count span { max-width:70px; text-align:right; font-size:9px; }
+  .zed-app-shell .zed-shop-category-nav { gap:6px; padding-bottom:12px; }
+  .zed-app-shell .zed-shop-category-nav a { min-height:35px; padding-inline:12px; font-size:11px; }
+  .zed-app-shell .zed-shop-results-bar { align-items:center; padding-top:14px; }
+  .zed-app-shell .zed-shop-results-bar p { max-width:230px; }
+  .zed-app-shell .zed-collections-page { padding-top:24px; }
+  .zed-app-shell .zed-collections-heading { align-items:flex-start; flex-direction:column; gap:16px; padding-bottom:20px; }
+  .zed-app-shell .zed-collections-heading h1 { font-size:2.25rem; }
+  .zed-app-shell .zed-collections-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; padding-top:16px; }
+  .zed-app-shell .zed-collection-image { aspect-ratio:1/1; }
+  .zed-app-shell .zed-collection-card-copy { align-items:flex-start; padding:11px; }
+  .zed-app-shell .zed-collection-card-copy h2 { font-size:12px; line-height:1.3; }
+  .zed-app-shell .zed-collection-card-copy p { font-size:10px; }
+  .zed-app-shell .zed-collection-arrow { width:29px; height:29px; }
+  .zed-app-shell .zed-collection-arrow svg { width:15px; height:15px; }
+}
+@media (max-width: 380px) {
+  .zed-app-shell .zed-shop-intro { display:block; }
+  .zed-app-shell .zed-shop-intro-count { display:none; }
+}
