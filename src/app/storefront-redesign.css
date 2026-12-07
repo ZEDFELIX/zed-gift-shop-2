@@ -505,3 +505,99 @@
     margin-bottom: 18px;
   }
 }
+
+
+/* Cross-page customer journey styling: keep each route's existing business logic intact. */
+.zed-app-shell .zed-product-detail-page {
+  color: var(--zed-redesign-body);
+}
+.zed-app-shell .zed-product-detail-page .glass-card,
+.zed-app-shell .zed-product-detail-page .glass-panel {
+  border: 1px solid var(--zed-redesign-line);
+  background: color-mix(in srgb, var(--zed-brand-background, #fff) 96%, var(--zed-brand-primary, #e60073));
+  box-shadow: var(--zed-redesign-shadow);
+}
+.zed-app-shell .zed-product-detail-page :is(h1,h2,h3) {
+  color: var(--zed-redesign-ink);
+}
+.zed-app-shell .zed-product-detail-page :is(.text-soft-sage,.text-zed-700,.text-zed-800) {
+  color: var(--zed-brand-secondary) !important;
+}
+.zed-app-shell .zed-product-detail-page .bg-zed-950 {
+  background: var(--zed-brand-primary) !important;
+  color: var(--zed-button-text, #fff) !important;
+}
+.zed-app-shell .zed-product-detail-page .bg-warm-white {
+  background: var(--zed-redesign-soft);
+}
+.zed-app-shell .zed-cart-page {
+  color: var(--zed-redesign-body);
+}
+.zed-app-shell .zed-cart-page > div > section,
+.zed-app-shell .zed-cart-page aside {
+  border-color: var(--zed-redesign-line);
+  box-shadow: var(--zed-redesign-shadow);
+}
+.zed-app-shell .zed-cart-page :is(h1,h2,h3) {
+  color: var(--zed-redesign-ink);
+}
+.zed-app-shell .zed-cart-page .text-soft-sage {
+  color: var(--zed-brand-secondary) !important;
+}
+.zed-app-shell .zed-cart-page .bg-zed-950 {
+  background: var(--zed-brand-primary) !important;
+}
+.zed-app-shell .zed-wrap-page {
+  color: var(--zed-redesign-body);
+}
+.zed-app-shell .zed-wrap-page :is(h1,h2,h3,h4) {
+  color: var(--zed-redesign-ink) !important;
+}
+.zed-app-shell .zed-wrap-page :is(.text-\[\#8b557c\],.text-\[\#542447\],.text-\[\#321b30\]) {
+  color: var(--zed-brand-secondary) !important;
+}
+.zed-app-shell .zed-wrap-page :is(.bg-\[\#542447\],.hover\:bg-\[\#3f1b36\]:hover) {
+  background: var(--zed-brand-primary) !important;
+  color: var(--zed-button-text, #fff) !important;
+}
+.zed-app-shell .zed-wrap-page :is(.border-\[\#eadfe8\],.border-\[\#d9c8d6\]) {
+  border-color: var(--zed-redesign-line) !important;
+}
+.zed-app-shell .zed-wrap-page .bg-\[\#f8f3f7\] {
+  background: var(--zed-redesign-soft) !important;
+}
+.zed-app-shell .zed-wrap-page .bg-\[\#faf7fa\] {
+  background: color-mix(in srgb, var(--zed-brand-secondary) 5%, white) !important;
+}
+.zed-app-shell .zed-wrap-page button:focus-visible,
+.zed-app-shell .zed-wrap-page a:focus-visible {
+  outline: 2px solid var(--zed-brand-primary);
+  outline-offset: 2px;
+}
+.zed-app-shell .zed-app-account :is(h1,h2,h3,h4) {
+  color: var(--zed-redesign-ink);
+}
+.zed-app-shell [class*="border-plum-"] {
+  border-color: var(--zed-redesign-line) !important;
+}
+.zed-app-shell [class*="bg-plum-"] {
+  background-color: var(--zed-redesign-soft) !important;
+}
+.zed-app-shell [class*="text-plum-"] {
+  color: var(--zed-brand-secondary) !important;
+}
+.zed-app-shell a:focus-visible,
+.zed-app-shell button:focus-visible,
+.zed-app-shell input:focus-visible,
+.zed-app-shell select:focus-visible,
+.zed-app-shell textarea:focus-visible {
+  outline-color: var(--zed-brand-primary);
+}
+@media (max-width: 767px) {
+  .zed-app-shell .zed-product-detail-page {
+    padding-bottom: calc(96px + env(safe-area-inset-bottom));
+  }
+  .zed-app-shell .zed-cart-page {
+    padding-bottom: 18px;
+  }
+}
