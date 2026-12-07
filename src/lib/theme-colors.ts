@@ -22,7 +22,7 @@ export const BRAND_COLORS: BrandColor[] = [
   {
     key: "primaryColor",
     label: "Primary colour",
-    default: "#6C2D5C",
+    default: "#E91E63",
     description:
       "The main accent customers see most. It highlights prices, links, active states and accents throughout the store.",
     usedFor: [
@@ -38,7 +38,7 @@ export const BRAND_COLORS: BrandColor[] = [
   {
     key: "secondaryColor",
     label: "Secondary colour",
-    default: "#263746",
+    default: "#8B0038",
     description:
       "The deep brand colour. It anchors the header, footer and primary buttons for a premium, grounded look.",
     usedFor: [
@@ -52,7 +52,7 @@ export const BRAND_COLORS: BrandColor[] = [
   {
     key: "accentColor",
     label: "Accent colour",
-    default: "#7C3AED",
+    default: "#FF7900",
     description:
       "A secondary highlight used sparingly for promotional accents, gradient text and decorative details.",
     usedFor: [
@@ -65,7 +65,7 @@ export const BRAND_COLORS: BrandColor[] = [
   {
     key: "backgroundColor",
     label: "Background colour",
-    default: "#FAFAF7",
+    default: "#FFFFFF",
     description:
       "The page canvas behind all content. It is also used for cards and white surfaces, so keep it light for readable text.",
     usedFor: [
