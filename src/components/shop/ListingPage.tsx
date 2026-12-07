@@ -150,12 +150,12 @@ export async function ListingPage({
             {visibleCategories.length > 0 && (
               <section aria-label="Browse product categories" className="zed-category-rail mb-3 sm:mb-4">
                 <div className="mb-1.5 flex items-center justify-between gap-2">
-                  <Link href="/shop" className="shrink-0 text-[9px] font-semibold leading-tight text-[#72952e] hover:underline sm:text-[10px]">View all</Link>
+                  <Link href="/shop" className="shrink-0 text-[9px] font-semibold leading-tight text-[var(--zed-primary)] hover:underline sm:text-[10px]">View all</Link>
                 </div>
                 <div className="flex snap-x snap-mandatory items-center gap-1.5 overflow-x-auto overscroll-x-contain pb-0 scrollbar-none touch-pan-x sm:gap-2">
                   {visibleCategories.map((category, index) => {
                     const active = filters.category === category.slug;
-                    const toneClass = "bg-[color-mix(in_srgb,var(--zed-brand-secondary,var(--color-plum-800))_12%,white)] text-[var(--zed-brand-secondary,var(--color-plum-800))]";
+                    const toneClass = "bg-[var(--zed-soft)] text-[var(--zed-brand-secondary,var(--color-plum-800))]";
                     return (
                       <Link
                         key={category.slug}
