@@ -16,7 +16,7 @@ export default async function CollectionsPage() {
   const collections = await listCollections();
 
   return (
-    <main className="zed-collections-page container-zed">
+    <div className="zed-collections-page container-zed">
       <header className="zed-collections-heading">
         <div>
           <span className="zed-shop-kicker">A LITTLE INSPIRATION</span>
@@ -59,6 +59,6 @@ export default async function CollectionsPage() {
           <Link href="/shop">Browse all gifts</Link>
         </div>
       )}
-    </main>
+    </div>
   );
 }
