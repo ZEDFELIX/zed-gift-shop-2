@@ -411,3 +411,97 @@
 .zed-app-shell .zed-order-success-page>div:first-of-type>span{background:#f8edf2;border-color:#ead9e3;color:var(--zed-ui-plum)}
 @media(min-width:1024px){.zed-app-shell .zed-shop-listing{padding-top:18px}.zed-app-shell .zed-product-info h3{font-size:13px!important;min-height:2.4rem!important}.zed-app-shell .zed-product-detail-page{padding-top:34px}}
 @media(max-width:767px){.zed-app-shell .zed-glass-nav{border-radius:14px}.zed-app-shell .zed-shop-listing{padding-top:7px}.zed-app-shell .zed-catalogue-heading{margin-bottom:10px;padding-bottom:10px}.zed-app-shell .zed-category-chip{min-height:38px;padding-left:12px;padding-right:12px}.zed-app-shell .zed-product-card{border-radius:13px!important}.zed-app-shell .zed-product-info{padding:8px 9px 10px!important}.zed-app-shell .zed-product-info h3{font-size:11px!important;min-height:2.1rem!important}.zed-app-shell .zed-product-info p:first-child{font-size:12px!important}.zed-app-shell .zed-product-detail-page{padding-top:0}.zed-app-shell .zed-checkout-page{padding-top:16px}.zed-app-shell .zed-checkout-page>header{margin-bottom:18px;border-radius:20px}.zed-app-shell footer{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}}
+
+/* OFFICIAL ZED GIFT SHOP BRAND + FINAL RESPONSIVE PROPORTION PASS.
+   Palette: magenta, deep burgundy, black, white and orange. */
+.zed-app-shell{
+  --zed-ui-bg:#FFFFFF;
+  --zed-ui-surface:#FFFFFF;
+  --zed-ui-surface-solid:#FFFFFF;
+  --zed-ui-ink:#111111;
+  --zed-ui-muted:#686868;
+  --zed-ui-line:#F0DCE5;
+  --zed-ui-plum:var(--zed-brand-primary,#E91E63);
+  --zed-ui-plum-deep:var(--zed-brand-secondary,#8B0038);
+  --zed-ui-rose:var(--zed-brand-accent,#FF7900);
+  --zed-ui-blush:color-mix(in srgb,var(--zed-brand-primary,#E91E63) 7%,#FFFFFF);
+  --zed-ui-shadow:0 8px 26px -20px rgba(17,17,17,.18);
+  background:#FFFFFF;
+  color:#111111;
+}
+.zed-app-shell .zed-glass-nav{
+  background:rgba(255,255,255,.97);
+  border-color:#F0DCE5;
+}
+.zed-app-shell .zed-glass-nav a,
+.zed-app-shell .zed-glass-nav button:not([class*="bg-"]){color:#111111}
+.zed-app-shell .zed-menu-trigger,
+.zed-app-shell .zed-menu-trigger svg{color:var(--zed-brand-secondary,#8B0038)!important}
+.zed-app-shell .zed-glass-nav button[class*="bg-deep-olive"],
+.zed-app-shell .zed-glass-nav button[class*="bg-zed-"],
+.zed-app-shell .btn-primary,
+.zed-app-shell button[class*="bg-zed-950"],
+.zed-app-shell a[class*="bg-zed-950"],
+.zed-app-shell button[class*="bg-deep-olive"],
+.zed-app-shell a[class*="bg-deep-olive"]{
+  background:var(--zed-brand-primary,#E91E63)!important;
+  color:#FFFFFF!important;
+}
+.zed-app-shell .zed-glass-footer{
+  background:var(--zed-brand-secondary,#8B0038);
+  border-color:var(--zed-brand-primary,#E91E63);
+}
+.zed-app-shell .zed-category-chip[aria-current="page"],
+.zed-app-shell .zed-category-chip.is-active{
+  background:var(--zed-brand-primary,#E91E63)!important;
+  border-color:var(--zed-brand-primary,#E91E63)!important;
+  color:#FFFFFF!important;
+}
+.zed-app-shell .zed-sale-tag{
+  background:var(--zed-brand-primary,#E91E63)!important;
+  color:#FFFFFF!important;
+}
+.zed-app-shell .zed-product-info h3{color:#111111!important}
+.zed-app-shell .zed-product-info p:first-child,
+.zed-app-shell .zed-product-info .font-bold{color:var(--zed-brand-secondary,#8B0038)!important}
+.zed-app-shell input:focus,
+.zed-app-shell select:focus,
+.zed-app-shell textarea:focus{
+  border-color:var(--zed-brand-accent,#FF7900)!important;
+  outline-color:color-mix(in srgb,var(--zed-brand-accent,#FF7900) 20%,transparent)!important;
+}
+.zed-app-shell .eyebrow,
+.zed-app-shell .text-soft-sage{color:var(--zed-brand-accent,#FF7900)!important}
+.zed-app-shell .zed-shop-hero{
+  background:linear-gradient(112deg,var(--zed-brand-secondary,#8B0038) 0%,var(--zed-brand-primary,#E91E63) 68%,color-mix(in srgb,var(--zed-brand-primary,#E91E63) 42%,#FFFFFF) 100%)!important;
+}
+.zed-app-shell .zed-account-page>div>header{
+  background:linear-gradient(135deg,var(--zed-brand-secondary,#8B0038),var(--zed-brand-primary,#E91E63))!important;
+}
+.zed-app-shell .zed-order-success-page>div:first-of-type>span{
+  background:var(--zed-ui-blush)!important;
+  border-color:color-mix(in srgb,var(--zed-brand-primary,#E91E63) 22%,#FFFFFF)!important;
+  color:var(--zed-brand-secondary,#8B0038)!important;
+}
+.zed-app-shell .zed-product-card,
+.zed-app-shell .shop-product-card{
+  background:#FFFFFF!important;
+  border-color:#F0DCE5!important;
+  box-shadow:0 4px 18px -15px rgba(17,17,17,.24)!important;
+}
+.zed-app-shell .zed-product-image-frame,
+.zed-app-shell .zed-product-media{background:#FFFFFF!important}
+.zed-app-shell .zed-product-image-frame img,
+.zed-app-shell .zed-product-media img{object-fit:contain!important}
+@media(max-width:767px){
+  .zed-app-shell .zed-category-chip{min-height:40px!important;height:40px!important}
+  .zed-app-shell .zed-shop-listing .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+  .zed-app-shell .zed-product-card{border-radius:14px!important}
+  .zed-app-shell .zed-product-info{padding:9px 9px 11px!important}
+  .zed-app-shell .zed-product-info h3{font-size:12px!important;line-height:1.35!important;min-height:2.35rem!important}
+  .zed-app-shell .zed-product-info p:first-child{font-size:13px!important}
+  .zed-app-shell .zed-product-image-frame{aspect-ratio:1/1!important}
+}
+@media(min-width:768px){
+  .zed-app-shell .zed-product-info h3{font-size:13px!important;line-height:1.4!important}
+}
