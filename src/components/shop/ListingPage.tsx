@@ -24,8 +24,8 @@ const SORT_LABELS: Record<string, string> = {
 };
 
 export async function ListingPage({
- title,
- filters,
+  title,
+  filters,
   href,
   sidebar,
   hero,
@@ -44,17 +44,17 @@ export async function ListingPage({
   ]);
 
   const occasions = allCategories
-    .filter((c) => c.kind === "OCCASION")
-    .map((c) => ({ slug: c.slug, name: c.name, count: c._count.products }));
+    .filter((category) => category.kind === "OCCASION")
+    .map((category) => ({ slug: category.slug, name: category.name, count: category._count.products }));
   const recipients = allCategories
-    .filter((c) => c.kind === "RECIPIENT")
-    .map((c) => ({ slug: c.slug, name: c.name, count: c._count.products }));
+    .filter((category) => category.kind === "RECIPIENT")
+    .map((category) => ({ slug: category.slug, name: category.name, count: category._count.products }));
   const categories = allCategories
-    .filter((c) => c.kind === "CATEGORY")
-    .map((c) => ({ slug: c.slug, name: c.name, count: c._count.products, parentId: c.parentId }));
+    .filter((category) => category.kind === "CATEGORY")
+    .map((category) => ({ slug: category.slug, name: category.name, count: category._count.products, parentId: category.parentId }));
 
   const nameBySlug = new Map(
-    [...occasions, ...recipients, ...categories].map((c) => [c.slug, c.name])
+    [...occasions, ...recipients, ...categories].map((category) => [category.slug, category.name]),
   );
 
   const activeFilters = [
@@ -90,9 +90,7 @@ export async function ListingPage({
     sort: filters.sort && filters.sort !== "featured" ? filters.sort : undefined,
   };
   for (const [key, value] of Object.entries(queryValues)) {
-    if (value !== undefined && value !== "" && value !== false) {
-      paginationParams.set(key, String(value));
-    }
+    if (value !== undefined && value !== "" && value !== false) paginationParams.set(key, String(value));
   }
 
   const showSections = activeFilters.length === 0 && result.page <= 1;
@@ -100,7 +98,7 @@ export async function ListingPage({
     ? await getShopSectionData()
     : { sections: [], shownIds: [] };
   const shownIds = new Set(sectionData.shownIds);
-  const gridItems = result.items.filter((p) => !shownIds.has(p.id));
+  const gridItems = result.items.filter((product) => !shownIds.has(product.id));
   const visibleCategories = categories
     .filter((category) => category.count > 0 && category.parentId === null)
     .map((category) => ({
@@ -109,93 +107,91 @@ export async function ListingPage({
     }));
 
   return (
-    <div className="zed-shop-listing zed-catalogue-page container-zed bg-transparent py-2 sm:py-5 lg:py-6">
+    <div className="zed-shop-listing zed-catalogue-page zed-shop-page container-zed">
       {activeFilters.length > 0 && result.items.length > 0 && (
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify(
-              jsonLdItemList(
-                result.items.map((p) => ({
-                  name: p.name,
-                  path: `/product/${p.slug}`,
-                  image: p.images[0]?.url ?? null,
-                })),
-              ),
-            ),
+            __html: JSON.stringify(jsonLdItemList(result.items.map((product) => ({
+              name: product.name,
+              path: `/product/${product.slug}`,
+              image: product.images[0]?.url ?? null,
+            })))),
           }}
         />
       )}
-      <div className={sidebar ? "lg:flex lg:items-start lg:gap-8" : undefined}>
-        {sidebar ? <div className="hidden shrink-0 lg:block lg:w-60 xl:w-64">{sidebar}</div> : null}
-        <div className="min-w-0 flex-1">
-          <ShopMobileTools />
-          <header className="zed-catalogue-heading mb-3 flex items-end justify-between gap-3 border-0 pb-1 sm:mb-5 sm:gap-4 sm:pb-2">
-            <div className="min-w-0 flex-1"><p className="mb-1 text-[10px] font-bold uppercase tracking-[.16em] text-[var(--zed-brand-secondary)] sm:text-xs">Zed Gift Shop</p><h1 className="font-display text-xl font-extrabold tracking-tight text-[var(--zed-text-heading)] sm:text-2xl">{title === "Shop All Gifts" ? "Find the perfect gift" : title}</h1></div>
-            <div className="hidden shrink-0 items-center justify-end gap-2 sm:flex">
-              <Suspense fallback={null}>
-                <ShopFiltersMenu
-                  categories={categories}
-                  occasions={occasions}
-                  recipients={recipients}
-                  minPrice={result.minPrice}
-                  maxPrice={result.maxPrice}
-                  sortLabels={SORT_LABELS}
-                />
-              </Suspense>
-            </div>
-          </header>
 
-          <div className="mt-0">
-            {visibleCategories.length > 0 && (
-              <section aria-label="Browse product categories" className="zed-category-rail mb-3 sm:mb-4">
-                <div className="mb-1.5 flex items-center justify-between gap-2">
-                  <Link href="/shop" className="shrink-0 text-[9px] font-semibold leading-tight text-[var(--zed-primary)] hover:underline sm:text-[10px]">View all</Link>
-                </div>
-                <div className="flex snap-x snap-mandatory items-center gap-1.5 overflow-x-auto overscroll-x-contain pb-0 scrollbar-none touch-pan-x sm:gap-2">
-                  {visibleCategories.map((category, index) => {
-                    const active = filters.category === category.slug;
-                    const toneClass = "bg-[var(--zed-soft)] text-[var(--zed-brand-secondary,var(--color-plum-800))]";
-                    return (
-                      <Link
-                        key={category.slug}
-                        href={`/shop?category=${encodeURIComponent(category.slug)}`}
-                        aria-current={active ? "page" : undefined}
-                        className={`zed-category-chip flex h-10 min-w-max shrink-0 snap-start items-center gap-2 rounded-full border bg-white/90 px-3 text-left transition-colors sm:h-11 sm:px-4 ${active ? "is-active border-[var(--zed-brand-primary,var(--color-plum-800))] ring-1 ring-[var(--zed-brand-primary,var(--color-plum-800))]" : "border-[var(--zed-store-border)] hover:border-[var(--zed-brand-secondary,var(--color-plum-800))]/40"}`}
-                      >
-                        <span className={`grid size-7 shrink-0 place-items-center rounded text-[11px] font-black sm:size-8 ${toneClass}`}>
-                          {category.displayName.slice(0, 1).toUpperCase()}
-                        </span>
-                        <span className="min-w-0 flex-1">
-                          <span className="block line-clamp-1 text-[9px] font-bold leading-tight text-[#303030] sm:text-[10px]">{category.displayName}</span>
-                          <span className="mt-0.5 block text-[8px] leading-none text-[#888]">{category.count} {category.count === 1 ? "item" : "items"}</span>
-                        </span>
-                      </Link>
-                    );
-                  })}
-                </div>
-              </section>
-            )}
-            {hero}
-            {showSections && <ShopSections sections={sectionData.sections} />}
-            {gridItems.length > 0 ? (
-              <div className="rounded-2xl bg-transparent p-0 sm:glass-panel sm:p-3">
-                <ProductGrid products={gridItems} />
-              </div>
-            ) : showSections ? null : (
-              <ProductGrid products={[]} />
-            )}
-            {result.pages > 1 ? <Pagination
-              page={result.page}
-              pages={result.pages}
-              total={result.total}
-              pageSize={result.pageSize}
-              href={href}
-              query={paginationParams.toString()}
-            /> : null}
-          </div>
+      <ShopMobileTools />
+
+      <header className="zed-shop-intro">
+        <div className="zed-shop-intro-copy">
+          <span className="zed-shop-kicker">ZED GIFT SHOP · GIFTS FOR EVERY MOMENT</span>
+          <h1>{title === "Shop All Gifts" ? "Find your next favourite gift." : title}</h1>
+          <p>Thoughtful finds for birthdays, celebrations, and the people who matter.</p>
         </div>
-      </div>
+        <div className="zed-shop-intro-count">
+          <strong>{result.total.toLocaleString("en-KE")}</strong>
+          <span>{result.total === 1 ? "gift to discover" : "gifts to discover"}</span>
+        </div>
+      </header>
+
+      {visibleCategories.length > 0 && (
+        <nav aria-label="Shop by category" className="zed-shop-category-nav">
+          <Link href="/shop" aria-current={!filters.category ? "page" : undefined} className={!filters.category ? "is-active" : ""}>All gifts</Link>
+          {visibleCategories.map((category) => (
+            <Link
+              key={category.slug}
+              href={`/shop?category=${encodeURIComponent(category.slug)}`}
+              aria-current={filters.category === category.slug ? "page" : undefined}
+              className={filters.category === category.slug ? "is-active" : ""}
+            >
+              {category.displayName}
+              <span>{category.count}</span>
+            </Link>
+          ))}
+        </nav>
+      )}
+
+      {hero}
+
+      <section className="zed-shop-results" aria-label="Gift catalogue">
+        <div className="zed-shop-results-bar">
+          <div>
+            <h2>{activeFilters.length ? "Your results" : "Explore the collection"}</h2>
+            <p>{activeFilters.length ? activeFilters.join(" · ") : "Find something meaningful, made for the moment."}</p>
+          </div>
+          <Suspense fallback={null}>
+            <ShopFiltersMenu
+              categories={categories}
+              occasions={occasions}
+              recipients={recipients}
+              minPrice={result.minPrice}
+              maxPrice={result.maxPrice}
+              sortLabels={SORT_LABELS}
+            />
+          </Suspense>
+        </div>
+
+        {showSections && <ShopSections sections={sectionData.sections} />}
+
+        {gridItems.length > 0 ? (
+          <ProductGrid products={gridItems} />
+        ) : showSections ? null : (
+          <ProductGrid products={[]} />
+        )}
+
+        {result.pages > 1 && (
+          <Pagination
+            page={result.page}
+            pages={result.pages}
+            total={result.total}
+            pageSize={result.pageSize}
+            href={href}
+            query={paginationParams.toString()}
+          />
+        )}
+      </section>
+
       <FloatingCartBar />
     </div>
   );
