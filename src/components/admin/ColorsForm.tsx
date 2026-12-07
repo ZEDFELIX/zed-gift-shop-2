@@ -215,7 +215,7 @@ export function ColorsForm({ initial, initialTextColors, initialPageThemes }: Pr
             <div className="mt-4 flex flex-wrap gap-2">
               <span
                 className="rounded-md px-4 py-2 text-xs font-bold text-white"
-                style={{ backgroundColor: colors.secondaryColor }}
+                style={{ backgroundColor: colors.primaryColor }}
               >
                 Add to cart
               </span>
