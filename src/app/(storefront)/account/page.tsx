@@ -24,7 +24,7 @@ function AccountLink({ item }: { item: (typeof shoppingLinks)[number] | (typeof 
   return (
     <Link
       href={item.href}
-      className="group flex min-h-[88px] min-w-0 items-center gap-3 rounded-xl border border-plum-100 bg-white p-3.5 transition hover:border-plum-300 hover:bg-plum-50 sm:min-h-[98px] sm:rounded-2xl sm:p-4"
+      className="zed-account-link group flex min-h-[88px] min-w-0 items-center gap-3 rounded-xl border border-plum-100 bg-white p-3.5 transition hover:border-plum-300 hover:bg-plum-50 sm:min-h-[98px] sm:rounded-2xl sm:p-4"
     >
       <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-plum-100 text-plum-800 sm:size-11">
         <Icon className="size-[18px]" />
@@ -40,7 +40,7 @@ function AccountLink({ item }: { item: (typeof shoppingLinks)[number] | (typeof 
 
 export default function AccountOverviewPage() {
   return (
-    <div className="space-y-7 sm:space-y-9">
+    <div className="zed-account-overview space-y-7 sm:space-y-9">
       <section className="border-b border-plum-100 pb-5">
         <p className="text-[9px] font-semibold uppercase tracking-[0.18em] text-plum-600">Your account</p>
         <div className="mt-1 flex flex-wrap items-end justify-between gap-2">
