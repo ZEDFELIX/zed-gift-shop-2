@@ -190,6 +190,41 @@
   pointer-events: none;
 }
 .zed-app-shell .zed-shop-listing section[aria-label="Browse product categories"] a { box-shadow: none; }
+.zed-app-shell .zed-shop-listing section[aria-label="Browse product categories"] > div:first-child a {
+  color: var(--zed-brand-secondary) !important;
+  font-weight: 700;
+}
+.zed-app-shell .zed-shop-listing section[aria-label="Browse product categories"] a[aria-current="page"] {
+  background: var(--zed-brand-primary) !important;
+  border-color: var(--zed-brand-primary) !important;
+  color: var(--zed-button-text, #fff) !important;
+}
+.zed-app-shell .zed-shop-listing section[aria-label="Browse product categories"] a[aria-current="page"] :is(span) {
+  color: inherit !important;
+}
+.zed-app-shell .zed-shop-listing .zed-product-card:focus-within {
+  outline: 2px solid var(--zed-brand-primary);
+  outline-offset: 2px;
+}
+.zed-app-shell .zed-shop-listing .zed-product-info h3 a {
+  color: var(--zed-redesign-ink);
+}
+.zed-app-shell .zed-shop-listing .zed-product-info h3 a:hover {
+  color: var(--zed-brand-secondary);
+}
+.zed-app-shell .zed-shop-listing .zed-category-rail {
+  margin-bottom: 18px;
+}
+.zed-app-shell .zed-shop-listing .zed-category-chip {
+  flex: 0 0 auto;
+  max-width: min(220px, 72vw);
+}
+.zed-app-shell .zed-shop-listing .zed-category-chip > span:last-child {
+  min-width: 0;
+}
+.zed-app-shell .zed-shop-listing .zed-category-chip > span:last-child > span:first-child {
+  color: var(--zed-brand-secondary) !important;
+}
 .zed-app-shell .zed-shop-listing .zed-product-card,
 .zed-app-shell .zed-product-card {
   border: 1px solid var(--zed-redesign-line) !important;
@@ -416,5 +451,57 @@
   .zed-app-shell .zed-glass-nav .container-zed { width: calc(100% - 20px); }
   .zed-app-shell .zed-shop-listing .grid:has(> .zed-product-card) {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+
+/* Shop page finishing pass: strong hierarchy, brand-led controls and responsive catalogue. */
+.zed-app-shell .zed-shop-listing .zed-catalogue-heading {
+  align-items: center;
+}
+.zed-app-shell .zed-shop-listing .zed-catalogue-heading h1 {
+  line-height: 1.12;
+}
+.zed-app-shell .zed-shop-listing .zed-category-chip {
+  min-height: 48px;
+  padding: 6px 13px;
+  gap: 9px;
+}
+.zed-app-shell .zed-shop-listing .zed-category-chip > span:first-child {
+  background: color-mix(in srgb, var(--zed-brand-secondary) 10%, white);
+  color: var(--zed-brand-secondary);
+}
+.zed-app-shell .zed-shop-listing .zed-product-card {
+  min-width: 0;
+}
+.zed-app-shell .zed-shop-listing .zed-product-info {
+  overflow-wrap: anywhere;
+}
+.zed-app-shell .zed-shop-listing .zed-product-info h3 {
+  min-height: 2.6em;
+}
+@media (min-width: 1100px) {
+  .zed-app-shell .zed-shop-listing > div.lg\\:flex > div.hidden.lg\\:block {
+    position: sticky;
+    top: 24px;
+    max-height: calc(100vh - 48px);
+    overflow-y: auto;
+  }
+}
+@media (max-width: 767px) {
+  .zed-app-shell .zed-shop-listing .zed-catalogue-heading {
+    padding-bottom: 8px;
+  }
+  .zed-app-shell .zed-shop-listing .zed-category-chip {
+    min-height: 42px;
+    padding-inline: 10px;
+  }
+  .zed-app-shell .zed-shop-listing .zed-category-chip > span:first-child {
+    width: 26px;
+    height: 26px;
+  }
+  .zed-app-shell .zed-shop-listing .zed-shop-hero {
+    margin-top: 8px;
+    margin-bottom: 18px;
   }
 }
