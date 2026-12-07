@@ -479,7 +479,7 @@ function wizardReached(n: number): boolean {
 }
 
  return (
- <div className="grid gap-8 lg:grid-cols-[1fr_400px]">
+ <div className="zed-checkout-page grid gap-8 lg:grid-cols-[1fr_400px]">
 <div className="space-y-6">
   {/* Order summary banner (review + post-order steps) */}
   {showOrderBanner && (
