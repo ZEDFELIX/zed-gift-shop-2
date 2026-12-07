@@ -40,7 +40,7 @@ function AccountLink({ item }: { item: (typeof shoppingLinks)[number] | (typeof 
 
 export default function AccountOverviewPage() {
   return (
-    <div className="space-y-7 sm:space-y-9">
+    <div className="zed-account-page space-y-7 sm:space-y-9">
       <section className="border-b border-plum-100 pb-5">
         <p className="text-[9px] font-semibold uppercase tracking-[0.18em] text-plum-600">Your account</p>
         <div className="mt-1 flex flex-wrap items-end justify-between gap-2">
