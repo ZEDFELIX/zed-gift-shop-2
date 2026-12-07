@@ -27,7 +27,6 @@ export async function ListingPage({
   title,
   filters,
   href,
-  sidebar,
   hero,
 }: {
   title: string;
@@ -35,7 +34,6 @@ export async function ListingPage({
   description?: string;
   filters: ProductListFilters;
   href: string;
-  sidebar?: ReactNode;
   hero?: ReactNode;
 }) {
   const [result, allCategories] = await Promise.all([
