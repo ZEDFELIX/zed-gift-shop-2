@@ -70,3 +70,29 @@
   .zed-app-shell .zed-category-rail .zed-category-chip { height: 38px; padding-inline: 10px; }
   .zed-app-shell .zed-product-card { border-radius: 12px; }
 }
+
+/* Product detail: a clean split editorial layout with a quiet purchase surface. */
+.zed-app-shell .zed-product-detail-page { max-width: var(--zed-content-width); }
+.zed-app-shell .zed-product-detail-page > .grid { align-items: start; }
+.zed-app-shell .zed-product-detail-page .zed-product-gallery,
+.zed-app-shell .zed-product-detail-page [class*="product-gallery"] { border-radius: var(--zed-radius-lg); }
+.zed-app-shell .zed-product-detail-page .glass-card,
+.zed-app-shell .zed-product-detail-page .glass-panel { border: 1px solid var(--zed-line); background: #fff; box-shadow: var(--zed-shadow-card); }
+.zed-app-shell .zed-product-detail-page .text-soft-sage { color: var(--zed-burgundy) !important; }
+.zed-app-shell .zed-product-detail-page .bg-zed-950 { background: var(--zed-burgundy) !important; }
+.zed-app-shell .zed-product-detail-page .border-soft-sage { border-color: var(--zed-primary) !important; }
+.zed-app-shell .zed-product-detail-page .bg-warm-white { background: var(--zed-soft) !important; }
+.zed-app-shell .zed-product-detail-page .text-zed-700 { color: var(--zed-burgundy) !important; }
+.zed-app-shell .zed-product-detail-page h1 { font-size: clamp(1.55rem,3vw,2.6rem); line-height: 1.08; }
+.zed-app-shell .zed-product-detail-page .zed-product-media { background: var(--zed-soft); }
+.zed-app-shell .zed-product-detail-page .field { width: 100%; border: 1px solid var(--zed-line); border-radius: 10px; background: #fff; padding: 11px 13px; color: var(--zed-ink); }
+.zed-app-shell .zed-product-detail-page .label { display:block; margin-bottom:8px; color:var(--zed-ink); font-size:12px; font-weight:700; }
+@media (min-width: 1024px) {
+ .zed-app-shell .zed-product-detail-page > .grid { gap: clamp(32px,5vw,72px); }
+}
+@media (max-width: 767px) {
+ .zed-app-shell .zed-product-detail-page .zed-product-gallery,
+ .zed-app-shell .zed-product-detail-page [class*="product-gallery"] { border-radius: 0; }
+ .zed-app-shell .zed-product-detail-page > .grid > div:last-child { padding-inline: var(--zed-page-gutter); }
+ .zed-app-shell .zed-product-detail-page h1 { font-size: 1.55rem; }
+}
