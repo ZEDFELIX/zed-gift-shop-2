@@ -1,0 +1,375 @@
+/* ZED GIFT SHOP — premium storefront redesign
+   Customer-facing presentation only. Keep all existing data, routes, actions and APIs. */
+.zed-app-shell {
+  --zed-redesign-paper: var(--zed-brand-background, #fff);
+  --zed-redesign-ink: var(--zed-text-heading, #171717);
+  --zed-redesign-body: var(--zed-text-body, #292329);
+  --zed-redesign-muted: var(--zed-text-muted, #756b72);
+  --zed-redesign-line: color-mix(in srgb, var(--zed-brand-secondary, #760039) 12%, #fff);
+  --zed-redesign-soft: color-mix(in srgb, var(--zed-brand-primary, #e60073) 5%, #fff);
+  --zed-redesign-shadow: 0 14px 36px -28px rgba(48, 10, 30, .28);
+  background: var(--zed-redesign-paper);
+  color: var(--zed-redesign-body);
+}
+.zed-app-shell main { min-height: 62vh; }
+.zed-app-shell .container-zed { width: min(100% - 40px, 1480px); margin-inline: auto; }
+.zed-app-shell h1,.zed-app-shell h2,.zed-app-shell h3,.zed-app-shell h4 {
+  color: var(--zed-redesign-ink);
+  letter-spacing: -.035em;
+}
+.zed-app-shell a { text-underline-offset: 3px; }
+
+/* Header: crisp retail navigation, restrained glass and clear actions. */
+.zed-app-shell .zed-glass-nav {
+  border: 0;
+  border-bottom: 1px solid var(--zed-redesign-line);
+  border-radius: 0;
+  background: rgba(255,255,255,.96);
+  box-shadow: 0 8px 24px -22px rgba(35,10,25,.35);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  backdrop-filter: blur(22px) saturate(150%);
+}
+.zed-app-shell .zed-glass-nav .container-zed {
+  width: min(100% - 40px, 1480px);
+}
+.zed-app-shell .zed-glass-nav a,
+.zed-app-shell .zed-glass-nav button { transition: color .18s ease, background-color .18s ease, transform .18s ease; }
+.zed-app-shell .zed-glass-nav .navbar-logo { width: auto; height: 54px; max-width: 196px; }
+.zed-app-shell .zed-glass-nav form[role="search"] {
+  min-height: 44px;
+  border: 1px solid var(--zed-redesign-line);
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: none;
+}
+.zed-app-shell .zed-glass-nav form[role="search"]:focus-within {
+  border-color: var(--zed-brand-primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--zed-brand-primary) 10%, transparent);
+}
+.zed-app-shell .zed-glass-nav button[aria-label^="Cart"] {
+  min-height: 42px;
+  border-radius: 999px;
+  padding-inline: 15px;
+  background: var(--zed-brand-primary);
+  color: var(--zed-button-text, #fff);
+}
+.zed-app-shell .zed-glass-nav a[href="/wrap-a-gift"] {
+  border-radius: 999px;
+  border-color: var(--zed-redesign-line);
+  background: var(--zed-redesign-soft);
+}
+.zed-app-shell .zed-menu-trigger { border-radius: 50%; }
+.zed-app-shell .zed-app-shell .zed-mobile-bottom-nav { display: none; }
+.zed-app-shell .zed-mobile-bottom-nav {
+  left: 0; right: 0; bottom: 0;
+  width: 100%;
+  height: calc(68px + env(safe-area-inset-bottom));
+  padding: 7px 12px calc(7px + env(safe-area-inset-bottom));
+  border: 1px solid var(--zed-redesign-line);
+  border-bottom: 0;
+  border-radius: 20px 20px 0 0;
+  background: rgba(255,255,255,.96);
+  box-shadow: 0 -12px 32px -24px rgba(40,10,25,.32);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  backdrop-filter: blur(22px) saturate(160%);
+}
+.zed-app-shell .zed-mobile-bottom-nav a { border-radius: 13px; color: var(--zed-brand-secondary); }
+.zed-app-shell .zed-mobile-bottom-nav a.is-active {
+  background: var(--zed-brand-primary);
+  color: var(--zed-button-text, #fff);
+  box-shadow: none;
+}
+.zed-app-shell .zed-mobile-bottom-nav a svg { width: 19px; height: 19px; }
+.zed-app-shell .zed-mobile-bottom-nav a span { font-size: 10px; font-weight: 650; }
+.zed-app-shell .zed-category-drawer {
+  background: #fff;
+  color: var(--zed-redesign-ink);
+  border-right: 1px solid var(--zed-redesign-line);
+  box-shadow: 18px 0 55px -35px rgba(30,5,18,.35);
+}
+.zed-app-shell .zed-category-drawer :is(a,button,p,span,label,small,strong,h1,h2,h3,h4) { color: inherit !important; }
+.zed-app-shell .zed-category-drawer nav a,
+.zed-app-shell .zed-category-drawer nav button {
+  border-radius: 11px;
+  background: transparent !important;
+  color: var(--zed-redesign-body) !important;
+}
+.zed-app-shell .zed-category-drawer nav a:hover,
+.zed-app-shell .zed-category-drawer nav button:hover {
+  background: var(--zed-redesign-soft) !important;
+  color: var(--zed-brand-secondary) !important;
+}
+.zed-app-shell .zed-category-drawer nav p { color: var(--zed-brand-secondary) !important; }
+.zed-app-shell .zed-category-drawer > div:last-child a,
+.zed-app-shell .zed-category-drawer > div:last-child button { border-radius: 999px; }
+
+/* Promotional strip and secondary navigation. */
+.zed-app-shell > div.relative.z-30.block {
+  border: 0;
+  background: var(--zed-brand-secondary);
+  color: #fff;
+}
+.zed-app-shell > div.relative.z-30.block p { color: #fff; }
+.zed-app-shell > div.relative.z-30.border-b.bg-white {
+  border-color: var(--zed-redesign-line);
+  background: #fff;
+}
+.zed-app-shell > div.relative.z-30.border-b.bg-white nav a {
+  color: var(--zed-redesign-body);
+  font-size: 12px;
+  font-weight: 600;
+}
+.zed-app-shell > div.relative.z-30.border-b.bg-white nav a:hover { color: var(--zed-brand-primary); }
+
+/* Catalogue and campaign hero. */
+.zed-app-shell .zed-catalogue-page {
+  width: min(100% - 40px, 1480px);
+  max-width: 1480px;
+  padding: 24px 0 48px;
+}
+.zed-app-shell .zed-catalogue-heading {
+  margin: 0 0 18px;
+  padding: 0 0 15px;
+  border-bottom: 1px solid var(--zed-redesign-line);
+}
+.zed-app-shell .zed-catalogue-heading h1 {
+  font-size: clamp(23px, 3vw, 36px);
+  font-weight: 800;
+  letter-spacing: -.05em;
+}
+.zed-app-shell .zed-catalogue-heading p {
+  color: var(--zed-brand-secondary);
+  letter-spacing: .16em;
+}
+.zed-app-shell .zed-category-rail { padding: 4px 0 18px; }
+.zed-app-shell .zed-category-chip {
+  min-height: 42px;
+  border: 1px solid var(--zed-redesign-line) !important;
+  border-radius: 999px !important;
+  background: #fff !important;
+  box-shadow: none;
+  transition: border-color .18s ease, background .18s ease, color .18s ease;
+}
+.zed-app-shell .zed-category-chip:hover {
+  border-color: var(--zed-brand-primary) !important;
+  background: var(--zed-redesign-soft) !important;
+}
+.zed-app-shell .zed-category-chip.is-active,
+.zed-app-shell .zed-category-chip[aria-current="page"] {
+  border-color: var(--zed-brand-primary) !important;
+  background: var(--zed-brand-primary) !important;
+  color: var(--zed-button-text, #fff) !important;
+}
+.zed-app-shell .zed-category-chip.is-active span,
+.zed-app-shell .zed-category-chip[aria-current="page"] span { color: inherit !important; }
+.zed-app-shell .zed-shop-hero {
+  min-height: 300px;
+  margin: 8px 0 28px;
+  border: 0;
+  border-radius: 22px;
+  background: linear-gradient(110deg, var(--zed-brand-secondary), var(--zed-brand-primary)) !important;
+  box-shadow: var(--zed-redesign-shadow);
+}
+.zed-app-shell .zed-shop-hero > div.relative {
+  min-height: 300px;
+  grid-template-columns: 1.05fr .95fr;
+}
+.zed-app-shell .zed-shop-hero h1 { max-width: 12ch; font-size: clamp(30px, 4vw, 52px); line-height: 1.02; }
+.zed-app-shell .zed-shop-hero p { max-width: 42ch; font-size: 14px; }
+.zed-app-shell .zed-shop-hero a {
+  min-height: 46px;
+  border-radius: 999px;
+  padding-inline: 24px;
+  color: var(--zed-brand-secondary);
+  font-size: 13px;
+}
+.zed-app-shell .zed-shop-hero img { object-fit: cover; }
+.zed-app-shell .zed-shop-hero > div.relative > div:last-child::after {
+  position: absolute; inset: 0; content: "";
+  background: linear-gradient(90deg, color-mix(in srgb, var(--zed-brand-secondary) 12%, transparent), transparent 45%);
+  pointer-events: none;
+}
+.zed-app-shell .zed-shop-listing section[aria-label="Browse product categories"] a { box-shadow: none; }
+.zed-app-shell .zed-shop-listing .zed-product-card,
+.zed-app-shell .zed-product-card {
+  border: 1px solid var(--zed-redesign-line) !important;
+  border-radius: 16px !important;
+  background: #fff !important;
+  box-shadow: 0 8px 22px -20px rgba(35,10,24,.34) !important;
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+.zed-app-shell .zed-product-card:hover {
+  transform: translateY(-3px);
+  border-color: color-mix(in srgb, var(--zed-brand-primary) 35%, #fff) !important;
+  box-shadow: 0 16px 28px -22px rgba(35,10,24,.38) !important;
+}
+.zed-app-shell .zed-product-image-frame,
+.zed-app-shell .zed-product-media {
+  aspect-ratio: 1 / 1;
+  background: #fff !important;
+}
+.zed-app-shell .zed-product-image-frame img,
+.zed-app-shell .zed-product-media img {
+  object-fit: contain !important;
+  object-position: center;
+  padding: 10px;
+}
+.zed-app-shell .zed-product-info { padding: 12px 13px 14px !important; gap: 3px; }
+.zed-app-shell .zed-product-info h3 {
+  min-height: 2.5rem;
+  color: var(--zed-redesign-ink) !important;
+  font-size: 13px !important;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.zed-app-shell .zed-product-info p:first-child,
+.zed-app-shell .zed-product-info .font-bold {
+  color: var(--zed-brand-secondary) !important;
+  font-size: 15px;
+  font-weight: 800;
+}
+.zed-app-shell .zed-product-info .zed-stock-status { color: #27834c !important; }
+.zed-app-shell .zed-sale-tag {
+  background: var(--zed-brand-primary) !important;
+  color: #fff !important;
+}
+.zed-app-shell .zed-shop-listing > div > div > div.mt-0 > div > section {
+  border-radius: 17px;
+  border-color: var(--zed-redesign-line);
+  box-shadow: none;
+}
+.zed-app-shell .zed-shop-listing > div > div > div.mt-0 > div > section h2 { letter-spacing: -.025em; }
+.zed-app-shell .zed-shop-listing .zed-product-card a { text-decoration: none; }
+.zed-app-shell .zed-shop-listing .zed-product-card button { color: var(--zed-brand-secondary); }
+
+/* Shared product, cart, checkout, account and gift-wrap surfaces. */
+.zed-app-shell .zed-product-detail-page,
+.zed-app-shell .zed-cart-page,
+.zed-app-shell .zed-checkout-page,
+.zed-app-shell .zed-account-page,
+.zed-app-shell .zed-wrap-page,
+.zed-app-shell .zed-order-success-page {
+  color: var(--zed-redesign-body);
+}
+.zed-app-shell .zed-product-detail-page h1,
+.zed-app-shell .zed-cart-page h1,
+.zed-app-shell .zed-checkout-page h1,
+.zed-app-shell .zed-wrap-page h1,
+.zed-app-shell .zed-account-page h1 {
+  color: var(--zed-redesign-ink);
+  font-size: clamp(25px, 3vw, 38px);
+  font-weight: 800;
+  letter-spacing: -.05em;
+}
+.zed-app-shell .zed-product-detail-page .glass-panel,
+.zed-app-shell .zed-product-detail-page .glass-card,
+.zed-app-shell .zed-cart-page article,
+.zed-app-shell .zed-cart-page aside,
+.zed-app-shell .zed-checkout-page .glass-card,
+.zed-app-shell .zed-checkout-page aside > div,
+.zed-app-shell .zed-account-page > div > div > main,
+.zed-app-shell .zed-wrap-page article {
+  border: 1px solid var(--zed-redesign-line) !important;
+  border-radius: 18px !important;
+  background: #fff !important;
+  box-shadow: var(--zed-redesign-shadow) !important;
+}
+.zed-app-shell :is(.zed-product-detail-page,.zed-cart-page,.zed-checkout-page,.zed-account-page,.zed-wrap-page) :is(input,select,textarea) {
+  min-height: 44px;
+  border: 1px solid var(--zed-redesign-line);
+  border-radius: 11px;
+  background: #fff;
+  color: var(--zed-redesign-body);
+}
+.zed-app-shell :is(.zed-product-detail-page,.zed-cart-page,.zed-checkout-page,.zed-account-page,.zed-wrap-page) :is(input,select,textarea):focus {
+  border-color: var(--zed-brand-primary);
+  outline: 3px solid color-mix(in srgb, var(--zed-brand-primary) 12%, transparent);
+}
+.zed-app-shell .zed-account-page > div > header {
+  border: 0;
+  border-radius: 18px;
+  background: linear-gradient(115deg, var(--zed-brand-secondary), var(--zed-brand-primary)) !important;
+  box-shadow: var(--zed-redesign-shadow);
+}
+.zed-app-shell .zed-account-page > div > div > aside a[aria-current="page"],
+.zed-app-shell .zed-account-page > div > div > aside a[aria-current="true"] {
+  border-radius: 10px;
+  background: var(--zed-redesign-soft);
+  color: var(--zed-brand-secondary);
+}
+.zed-app-shell .zed-wrap-page > section:first-of-type article { overflow: hidden; }
+.zed-app-shell .zed-wrap-page > section:first-of-type article > div:first-child { background: var(--zed-redesign-soft); }
+.zed-app-shell .zed-order-success-page h1 { color: var(--zed-brand-secondary); }
+
+/* Footer: deep brand panel, clean columns and restrained details. */
+.zed-app-shell .zed-glass-footer {
+  margin-top: 48px;
+  border: 0;
+  background: var(--zed-brand-secondary) !important;
+  color: #fff;
+}
+.zed-app-shell .zed-glass-footer :is(h1,h2,h3,h4,p,li,a,span) { color: inherit; }
+.zed-app-shell .zed-glass-footer a { opacity: .86; transition: opacity .18s ease; }
+.zed-app-shell .zed-glass-footer a:hover { opacity: 1; }
+.zed-app-shell .zed-glass-footer .container-zed { padding-top: 34px; padding-bottom: 34px; }
+
+/* Tablet and mobile: app-like navigation, two-column product grid and compact spacing. */
+@media (max-width: 767px) {
+  .zed-app-shell .container-zed,
+  .zed-app-shell .zed-glass-nav .container-zed,
+  .zed-app-shell .zed-catalogue-page { width: calc(100% - 24px); }
+  .zed-app-shell .zed-glass-nav { border-radius: 0; }
+  .zed-app-shell .zed-glass-nav .container-zed {
+    height: 62px;
+    gap: 8px;
+    padding-inline: 0;
+  }
+  .zed-app-shell .zed-glass-nav .navbar-logo { height: 42px; max-width: 148px; }
+  .zed-app-shell .zed-glass-nav button[aria-label^="Cart"] { min-height: 40px; padding-inline: 10px; }
+  .zed-app-shell .zed-glass-nav a[href="/wrap-a-gift"] { min-height: 38px; padding-inline: 9px; }
+  .zed-app-shell .zed-catalogue-page { padding-top: 12px; padding-bottom: 30px; }
+  .zed-app-shell .zed-catalogue-heading { margin-bottom: 12px; padding-bottom: 10px; }
+  .zed-app-shell .zed-catalogue-heading h1 { font-size: 21px; }
+  .zed-app-shell .zed-category-rail { padding-bottom: 12px; }
+  .zed-app-shell .zed-category-chip { min-height: 38px; height: 38px; padding-inline: 12px; }
+  .zed-app-shell .zed-shop-hero {
+    min-height: 0;
+    margin: 8px 0 18px;
+    border-radius: 16px;
+  }
+  .zed-app-shell .zed-shop-hero > div.relative {
+    min-height: 0;
+    grid-template-columns: 1fr;
+  }
+  .zed-app-shell .zed-shop-hero > div.relative > div:first-child { padding: 23px 20px 20px; }
+  .zed-app-shell .zed-shop-hero h1 { max-width: 15ch; margin-top: 12px; font-size: clamp(27px, 8vw, 36px); }
+  .zed-app-shell .zed-shop-hero p { max-width: 36ch; font-size: 12px; }
+  .zed-app-shell .zed-shop-hero a { min-height: 42px; margin-top: 15px; }
+  .zed-app-shell .zed-shop-hero > div.relative > div:last-child { min-height: 175px; }
+  .zed-app-shell .zed-shop-listing .grid { grid-template-columns: repeat(2, minmax(0,1fr)) !important; gap: 10px !important; }
+  .zed-app-shell .zed-product-card { border-radius: 14px !important; }
+  .zed-app-shell .zed-product-info { padding: 9px 9px 11px !important; }
+  .zed-app-shell .zed-product-info h3 { min-height: 2.25rem; font-size: 11px !important; }
+  .zed-app-shell .zed-product-info p:first-child,
+  .zed-app-shell .zed-product-info .font-bold { font-size: 13px; }
+  .zed-app-shell .zed-product-image-frame img,
+  .zed-app-shell .zed-product-media img { padding: 6px; }
+  .zed-app-shell #main { padding-bottom: calc(86px + env(safe-area-inset-bottom)); }
+  .zed-app-shell .zed-glass-footer { margin-top: 28px; }
+  .zed-app-shell .zed-glass-footer .container-zed { padding-top: 26px; padding-bottom: 26px; }
+  .zed-app-shell .zed-mobile-bottom-nav { display: grid; }
+  .zed-app-shell footer { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
+}
+@media (min-width: 768px) and (max-width: 1100px) {
+  .zed-app-shell .zed-glass-nav .container-zed { gap: 12px; padding-inline: 20px; }
+  .zed-app-shell .zed-glass-nav .navbar-logo { height: 48px; max-width: 165px; }
+  .zed-app-shell .zed-catalogue-page { width: calc(100% - 40px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .zed-app-shell *, .zed-app-shell *::before, .zed-app-shell *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
