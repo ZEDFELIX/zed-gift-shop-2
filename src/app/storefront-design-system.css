@@ -200,3 +200,23 @@
   .zed-app-shell .zed-shop-intro { display:block; }
   .zed-app-shell .zed-shop-intro-count { display:none; }
 }
+
+
+/* Account overview and shared customer-area surfaces. */
+.zed-app-shell .zed-account-overview { max-width:1120px; margin-inline:auto; color:var(--zed-body); }
+.zed-app-shell .zed-account-overview > section:first-child { border-color:var(--zed-line); padding-bottom:22px; }
+.zed-app-shell .zed-account-overview > section:first-child h2 { font-size:clamp(1.65rem,3vw,2.4rem); font-weight:850; letter-spacing:-.05em; }
+.zed-app-shell .zed-account-overview h3 { color:var(--zed-ink) !important; font-weight:800; letter-spacing:-.025em; }
+.zed-app-shell .zed-account-overview .zed-account-link { min-height:94px; border:1px solid var(--zed-line) !important; border-radius:var(--zed-radius-md) !important; background:#fff !important; box-shadow:var(--zed-shadow-card); transition:transform .2s,border-color .2s,box-shadow .2s; }
+.zed-app-shell .zed-account-overview .zed-account-link:hover { transform:translateY(-2px); border-color:color-mix(in srgb,var(--zed-primary) 42%,white) !important; box-shadow:var(--zed-shadow-float); }
+.zed-app-shell .zed-account-overview .zed-account-link > span:first-child { background:var(--zed-soft) !important; color:var(--zed-burgundy) !important; border-radius:12px !important; }
+.zed-app-shell .zed-account-overview .zed-account-link > span:nth-child(2) > span:first-child { color:var(--zed-ink) !important; font-size:13px; font-weight:800; }
+.zed-app-shell .zed-account-overview .zed-account-link > span:nth-child(2) > span:last-child { color:var(--zed-muted) !important; }
+.zed-app-shell .zed-account-overview .zed-account-link > svg { color:var(--zed-primary) !important; }
+.zed-app-shell .zed-account-overview > section:last-child { border:1px solid var(--zed-line) !important; border-radius:var(--zed-radius-lg) !important; background:var(--zed-soft) !important; }
+.zed-app-shell .zed-account-overview > section:last-child a { border-radius:999px !important; background:var(--zed-burgundy) !important; }
+@media (max-width:767px) {
+ .zed-app-shell .zed-account-overview { padding-inline:var(--zed-page-gutter); }
+ .zed-app-shell .zed-account-overview .zed-account-link { min-height:78px; padding:11px; }
+ .zed-app-shell .zed-account-overview .zed-account-link > span:first-child { width:38px; height:38px; }
+}
