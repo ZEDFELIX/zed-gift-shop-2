@@ -2,7 +2,7 @@ name: ZED Gift Shop CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, redesign/storefront-reconstruction]
   workflow_dispatch:
 
 permissions:
