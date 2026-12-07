@@ -96,3 +96,24 @@
  .zed-app-shell .zed-product-detail-page > .grid > div:last-child { padding-inline: var(--zed-page-gutter); }
  .zed-app-shell .zed-product-detail-page h1 { font-size: 1.55rem; }
 }
+
+/* Cart and checkout surfaces: clear two-column desktop, compact mobile flow. */
+.zed-app-shell .zed-cart-page h1,.zed-app-shell .zed-checkout-page h1 { color: var(--zed-ink); letter-spacing: -.04em; }
+.zed-app-shell .zed-cart-page article { border-color: var(--zed-line); border-radius: var(--zed-radius-md); box-shadow: var(--zed-shadow-card); }
+.zed-app-shell .zed-cart-page article a:hover { color: var(--zed-burgundy); }
+.zed-app-shell .zed-cart-page [class*="bg-\\[var(--zed-brand-primary)\\]"] { background: var(--zed-burgundy); }
+.zed-app-shell .zed-checkout-page .eyebrow { color: var(--zed-primary); font-size: 11px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+.zed-app-shell .zed-checkout-page .glass-panel,.zed-app-shell .zed-checkout-page .glass-card { border: 1px solid var(--zed-line); border-radius: var(--zed-radius-md); background: #fff; box-shadow: var(--zed-shadow-card); }
+.zed-app-shell .zed-checkout-page .text-soft-sage { color: var(--zed-burgundy) !important; }
+.zed-app-shell .zed-checkout-page .bg-zed-950 { background: var(--zed-burgundy) !important; }
+.zed-app-shell .zed-checkout-page input,.zed-app-shell .zed-checkout-page select,.zed-app-shell .zed-checkout-page textarea { border-color: var(--zed-line); border-radius: 10px; }
+.zed-app-shell [class*="border-plum-"],.zed-app-shell [class*="bg-plum-"] { border-color: var(--zed-line) !important; }
+.zed-app-shell [class*="text-plum-"] { color: var(--zed-burgundy) !important; }
+.zed-app-shell [class*="bg-plum-"] { background-color: var(--zed-soft) !important; }
+.zed-app-shell .zed-cart-page a[class*="bg-"] { background-color: var(--zed-burgundy); }
+@media (max-width: 767px) {
+ .zed-app-shell .zed-cart-page { padding-top: 18px; }
+ .zed-app-shell .zed-cart-page article { gap: 10px; padding: 10px; }
+ .zed-app-shell .zed-cart-page article > a { width: 84px; height: 84px; }
+ .zed-app-shell .zed-checkout-page { padding-top: 18px; }
+}
