@@ -601,3 +601,54 @@
     padding-bottom: 18px;
   }
 }
+
+
+/* Account and checkout: brand tokens replace legacy one-off colour utilities. */
+.zed-app-shell .zed-account-page :is(h1,h2,h3,h4) {
+  color: var(--zed-redesign-ink) !important;
+}
+.zed-app-shell .zed-account-page [class*="border-plum-"] {
+  border-color: var(--zed-redesign-line) !important;
+}
+.zed-app-shell .zed-account-page [class*="bg-plum-"] {
+  background-color: var(--zed-redesign-soft) !important;
+}
+.zed-app-shell .zed-account-page [class*="text-plum-"] {
+  color: var(--zed-brand-secondary) !important;
+}
+.zed-app-shell .zed-account-page a[class*="bg-plum-"] {
+  background: var(--zed-brand-primary) !important;
+  color: var(--zed-button-text, #fff) !important;
+}
+.zed-app-shell .zed-checkout-page {
+  color: var(--zed-redesign-body);
+}
+.zed-app-shell .zed-checkout-page .glass-card {
+  border: 1px solid var(--zed-redesign-line);
+  background: #fff;
+  box-shadow: var(--zed-redesign-shadow);
+}
+.zed-app-shell .zed-checkout-page [class*="text-[#07111F]"],
+.zed-app-shell .zed-checkout-page [class*="text-[#334155]"] {
+  color: var(--zed-redesign-body) !important;
+}
+.zed-app-shell .zed-checkout-page [class*="bg-zed-950"] {
+  background: var(--zed-brand-primary) !important;
+  color: var(--zed-button-text, #fff) !important;
+}
+.zed-app-shell .zed-checkout-page [class*="border-white"] {
+  border-color: var(--zed-redesign-line) !important;
+}
+.zed-app-shell .zed-checkout-page input,
+.zed-app-shell .zed-checkout-page select,
+.zed-app-shell .zed-checkout-page textarea {
+  border-color: var(--zed-redesign-line);
+  background: #fff;
+  color: var(--zed-redesign-ink);
+}
+.zed-app-shell .zed-checkout-page input:focus,
+.zed-app-shell .zed-checkout-page select:focus,
+.zed-app-shell .zed-checkout-page textarea:focus {
+  border-color: var(--zed-brand-primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--zed-brand-primary) 12%, transparent);
+}
