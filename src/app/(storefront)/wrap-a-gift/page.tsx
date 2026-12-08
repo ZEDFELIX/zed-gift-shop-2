@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { prisma } from "@/lib/prisma";
+import { getSetting } from "@/lib/data/settings";
 import { WrapAGiftClient } from "@/components/gift-wrap/WrapAGiftClient";
 import { zed, zedClass } from "@/components/ui/design-system";
 
@@ -11,13 +12,16 @@ export const metadata: Metadata = {
 };
 
 export default async function WrapAGiftPage() {
-  const wraps = await prisma.giftWrap
-    .findMany({
-      where: { active: true },
-      orderBy: [{ sortOrder: "asc" }, { name: "asc" }],
-      select: { id: true, name: true, price: true, image: true, description: true },
-    })
-    .catch(() => []);
+  const [wraps, whatsappNumber] = await Promise.all([
+    prisma.giftWrap
+      .findMany({
+        where: { active: true },
+        orderBy: [{ sortOrder: "asc" }, { name: "asc" }],
+        select: { id: true, name: true, price: true, image: true, description: true },
+      })
+      .catch(() => []),
+    getSetting("whatsappNumber"),
+  ]);
 
   return (
     <div className="container-zed py-10 sm:py-14">
@@ -34,7 +38,7 @@ export default async function WrapAGiftPage() {
         </p>
       </div>
 
-      <WrapAGiftClient wraps={wraps} />
+      <WrapAGiftClient wraps={wraps} whatsappNumber={typeof whatsappNumber === "string" ? whatsappNumber : ""} />
     </div>
   );
 }

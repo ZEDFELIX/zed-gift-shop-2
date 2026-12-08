@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Instagram, Mail, MapPin, Music2, Phone } from "lucide-react";
+import { Instagram, Mail, MapPin, Phone } from "lucide-react";
 import { SITE } from "@/lib/constants";
 import { getSettings, DEFAULTS } from "@/lib/data/settings";
 
@@ -28,85 +28,122 @@ export async function Footer() {
   const hours = String(settings.hours ?? SITE.hours);
   const mapsHref = String(settings.mapsHref ?? SITE.mapsHref);
   const description = String(settings.footerDescription ?? "");
-  return (
-    <footer className="zed-glass-footer mt-8 border-t border-white/10 text-white">
-      <div className="container-zed grid gap-6 py-7 sm:grid-cols-2">
-        <div>
-          <p className="text-[13px] font-bold uppercase tracking-[0.16em] text-white">Get In Touch</p>
-          <ul className="mt-3 space-y-2 text-sm text-white/75">
-            <li className="flex items-start gap-2">
-              <Phone className="mt-0.5 size-4 shrink-0 text-champagne" />
-              <a href={`tel:${phone.replace(/\s+/g, "")}`} data-track="phone_click" className="hover:text-white">{phone}</a>
-            </li>
-            <li className="flex items-start gap-2">
-              <Mail className="mt-0.5 size-4 shrink-0 text-champagne" />
-              <a href={`mailto:${email}`} className="break-all hover:text-white">{email}</a>
-            </li>
-            <li className="flex items-start gap-2">
-              <MapPin className="mt-0.5 size-4 shrink-0 text-champagne" />
-              <a href={mapsHref} target="_blank" rel="noreferrer noopener" className="hover:text-white">
-                {address}
-              </a>
-            </li>
-            <li className="pt-1 text-white/55">{hours}</li>
-          </ul>
-        </div>
+  const copyrightText = String(settings.copyrightText ?? DEFAULTS.copyrightText)
+    .replaceAll("{year}", String(new Date().getFullYear()))
+    .replaceAll("{storeName}", storeName)
+    .replace(/&copy;/g, "©");
 
-        <div className="sm:text-right">
-          <p className="text-[13px] font-bold uppercase tracking-[0.16em] text-white">Follow Us</p>
-          <div className="mt-3 flex items-center gap-3 sm:justify-end">
+  return (
+    <footer className="mt-12 border-t border-[var(--color-edge)] bg-white">
+      <div className="container-zed grid gap-10 py-10 sm:py-14 lg:py-16 sm:grid-cols-2 lg:grid-cols-3">
+        {/* Brand + description */}
+        <div className="lg:col-span-2">
+          <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+            <div className="flex items-center gap-3">
+              <Link href="/" className="flex items-center gap-2" aria-label={`${storeName} home`}>
+                <span className="font-display font-bold text-[18px] text-[#171717] tracking-tight">
+                  {storeName}
+                </span>
+              </Link>
+            </div>
+            {description && (
+              <p className="text-sm text-[var(--zed-text-muted)] leading-relaxed max-w-md lg:max-w-lg">
+                {description}
+              </p>
+            )}
+          </div>
+          <div className="mt-8 flex gap-6 sm:mt-6">
             <a
               href="https://www.instagram.com/zedgiftshop/"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Follow Zed Gift Shop on Instagram"
-              className="inline-flex items-center gap-2 rounded-full border border-white/20 px-4 py-2 text-sm text-white/80 transition-colors hover:border-champagne hover:text-white"
+              className="inline-flex items-center justify-center gap-2 rounded-[10px] border border-[var(--color-edge)] bg-white px-4 py-2 text-sm text-[#171717] transition-colors hover:border-[#C0266D] hover:text-[#C0266D]"
             >
-              <Instagram className="size-4" />
-              Instagram
+              <Instagram className="size-4" /> Instagram
             </a>
             <a
               href="https://www.tiktok.com/@zedgiftshopke"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Follow Zed Gift Shop on TikTok"
-              className="inline-flex items-center gap-2 rounded-full border border-white/20 px-4 py-2 text-sm text-white/80 transition-colors hover:border-champagne hover:text-white"
+              className="inline-flex items-center justify-center gap-2 rounded-[10px] border border-[var(--color-edge)] bg-white px-4 py-2 text-sm text-[#171717] transition-colors hover:border-[#C0266D] hover:text-[#C0266D]"
             >
-              <Music2 className="size-4" />
-              TikTok
+              <span className="font-bold text-base">T</span> TikTok
+            </a>
+            <a
+              href={SITE.whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="WhatsApp Zed Gift Shop"
+              className="inline-flex items-center justify-center gap-2 rounded-[10px] border border-[#C0266D] bg-[#C0266D] px-4 py-2 text-sm font-semibold text-white shadow-sm hover:opacity-90 transition-colors"
+            >
+              <Phone className="size-4" /> WhatsApp Order
             </a>
           </div>
-          <p className="mt-6 font-display text-xl font-bold text-white">{storeName}</p>
-          {description ? (
-            <p className="mt-2 text-sm leading-relaxed text-white/60">
-              {description}
-            </p>
-          ) : null}
+        </div>
+
+        {/* Contact info */}
+        <div>
+          <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#C0266D] mb-4">Get In Touch</p>
+          <ul className="space-y-3">
+            <li className="flex items-start gap-3">
+              <Phone className="mt-0.5 size-4 shrink-0 text-[#C0266D]" />
+              <div>
+                <a href={`tel:${phone.replace(/\s+/g, "")}`} className="text-sm text-[#171717] hover:text-[#C0266D] transition-colors">
+                  {phone}
+                </a>
+              </div>
+            </li>
+            <li className="flex items-start gap-3">
+              <Mail className="mt-0.5 size-4 shrink-0 text-[#C0266D]" />
+              <div>
+                <a href={`mailto:${email}`} className="break-all text-sm text-[#171717] hover:text-[#C0266D] transition-colors">
+                  {email}
+                </a>
+              </div>
+            </li>
+            <li className="flex items-start gap-3">
+              <MapPin className="mt-0.5 size-4 shrink-0 text-[#C0266D]" />
+              <div>
+                <a href={mapsHref} target="_blank" rel="noreferrer noopener" className="text-sm text-[#171717] hover:text-[#C0266D] transition-colors">
+                  {address}
+                </a>
+              </div>
+            </li>
+            <li className="flex items-start gap-3">
+              <span className="mt-0.5 size-4 shrink-0 text-[#C0266D]" />
+              <div>
+                <span className="text-sm text-[#171717]">{hours}</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        {/* Quick links */}
+        <div>
+          <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#C0266D] mb-4">Quick Links</p>
+          <ul className="space-y-3">
+            {FOOTER_LINKS.map((l) => (
+              <Link
+                key={l.href}
+                href={l.href}
+                className="text-sm text-[#171717] hover:text-[#C0266D] transition-colors"
+              >
+                {l.label}
+              </Link>
+            ))}
+          </ul>
         </div>
       </div>
 
-      <div className="border-t border-white/10">
-        <nav
-          aria-label="Policies and help"
-          className="container-zed flex flex-wrap items-center gap-x-4 gap-y-1.5 py-3 text-xs text-white/60"
-        >
-          {FOOTER_LINKS.map((l) => (
-            <Link key={l.href} href={l.href} className="transition-colors hover:text-white">
-              {l.label}
-            </Link>
-          ))}
-        </nav>
-      </div>
-
-      <div className="border-t border-white/10">
-        <div className="container-zed flex flex-col items-center justify-between gap-2 py-4 text-xs text-white/50 sm:flex-row">
-          <p>
-            {String(settings.copyrightText ?? DEFAULTS.copyrightText)
-              .replaceAll("{year}", String(new Date().getFullYear()))
-              .replaceAll("{storeName}", storeName)
-              .replace(/&copy;/g, "©")}
+      {/* Copyright */}
+      <div className="border-t border-[var(--color-edge)]/30">
+        <div className="container-zed flex flex-col items-center justify-between gap-4 py-6 sm:flex-row sm:px-6 lg:px-8">
+          <p className="text-[11px] text-[var(--zed-text-muted)]">
+            {copyrightText}
           </p>
-          <p>Prices in {SITE.currencyPrefix}</p>
+          <p className="text-[11px] text-[var(--zed-text-muted)]">Prices in {SITE.currencyPrefix}</p>
         </div>
       </div>
     </footer>

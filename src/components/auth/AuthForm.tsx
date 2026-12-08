@@ -48,24 +48,22 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
 
   return (
     <div className="w-full max-w-md">
-      <form onSubmit={submit} className="glass-card space-y-4 rounded-zed p-6 lg:p-8">
+      <form onSubmit={submit} className="rounded-[16px] border border-[var(--color-edge)] bg-white p-6 lg:p-8 shadow-sm">
         <div className="text-center">
           <p className="eyebrow">{isLogin ? "Welcome back" : "Join the club"}</p>
-          <h1 className="mt-2 font-display text-2xl font-bold text-[#07111F]">
+          <h1 className="mt-2 font-display text-2xl font-bold text-[#171717]">
             {isLogin ? "Log in to your account" : "Create a free account"}
           </h1>
-          <p className="mt-1.5 text-sm text-[#334155]">
+          <p className="mt-1.5 text-sm text-[var(--zed-text-body)]">
             {isLogin ? "Track orders, save favourites & checkout faster." : "Save addresses, get occasion reminders & faster checkout."}
           </p>
         </div>
 
         {!isLogin && (
           <div>
-            <label className="label" htmlFor="a-name">
-              Full name
-            </label>
+            <label className="label" htmlFor="a-name">Full name</label>
             <div className="relative">
-              <User className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-[#334155]" />
+              <User className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-[var(--zed-text-body)]" />
               <input id="a-name" className="field auth-field pl-9 relative z-10 pointer-events-auto select-text" placeholder="Jane Mwangi" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} required />
             </div>
           </div>
@@ -74,7 +72,7 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
         <div>
           <label className="label" htmlFor="a-email">Email</label>
           <div className="relative">
-            <Mail className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-[#334155]" />
+            <Mail className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-[var(--zed-text-body)]" />
             <input id="a-email" type="email" autoComplete="email" className="field auth-field pl-9 relative z-10 pointer-events-auto select-text" placeholder="you@example.com" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} required />
           </div>
         </div>
@@ -82,7 +80,7 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
         <div>
           <label className="label" htmlFor="a-password">Password</label>
           <div className="relative">
-            <Lock className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-[#334155]" />
+            <Lock className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-[var(--zed-text-body)]" />
             <input
               id="a-password"
               type={passwordInputType}
@@ -99,50 +97,49 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
               onClick={() => setShowPassword((visible) => !visible)}
               aria-label={showPassword ? "Hide password" : "Show password"}
               aria-pressed={showPassword}
-              className="absolute right-2 top-1/2 z-20 grid size-9 -translate-y-1/2 place-items-center rounded-lg text-[#334155] transition-colors hover:bg-black/5 hover:text-zed-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-zed-950"
+              className="absolute right-2 top-1/2 z-20 grid size-9 -translate-y-1/2 place-items-center rounded-[8px] text-[var(--zed-text-body)] transition-colors hover:bg-[var(--zed-milk-white)] hover:text-[#C0266D] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#C0266D]"
             >
               {showPassword ? <EyeOff className="size-4" aria-hidden="true" /> : <Eye className="size-4" aria-hidden="true" />}
             </button>
+            {isLogin ? null : <p className="mt-1 text-xs text-[var(--zed-text-muted)]">At least 8 characters.</p>}
           </div>
-          {!isLogin && <p className="mt-1 text-xs text-[#334155]">At least 8 characters.</p>}
+          {error && <p role="alert" aria-live="polite" className="rounded-[10px] bg-[color-mix(in_srgb,#C0266D_8%,white)] px-4 py-3 text-sm text-[#C0266D]">{error}</p>}
         </div>
 
-        {error && <p role="alert" aria-live="polite" className="rounded-zed bg-red-50/70 px-4 py-3 text-sm text-red-700 backdrop-blur-sm">{error}</p>}
-
-        <button type="submit" disabled={loading} className="flex w-full items-center justify-center gap-2 rounded-zed bg-zed-950 py-3.5 text-sm font-bold uppercase tracking-wider text-white disabled:opacity-50">
+        <button type="submit" disabled={loading} className="flex w-full items-center justify-center gap-2 rounded-[10px] bg-[#C0266D] py-3.5 text-sm font-bold uppercase tracking-wider text-white disabled:opacity-50 hover:bg-[#a01e5a] transition-colors">
           {loading ? <Loader2 className="size-4 animate-spin" /> : <LogIn className="size-4" />}
           {isLogin ? "Log in" : "Create account"}
         </button>
 
-        <div className="flex items-center gap-3 text-xs text-[#64748B]">
-          <span className="h-px flex-1 bg-[#E2E8F0]" />
+        <div className="flex items-center gap-3 text-xs text-[var(--zed-text-muted)]">
+          <span className="h-px flex-1 bg-[var(--color-edge)]" />
           <span>OR</span>
-          <span className="h-px flex-1 bg-[#E2E8F0]" />
+          <span className="h-px flex-1 bg-[var(--color-edge)]" />
         </div>
 
         <a
           href={`/api/auth/google?next=${encodeURIComponent(next)}`}
-          className="flex w-full items-center justify-center gap-3 rounded-zed border border-[#CBD5E1] bg-white py-3 text-sm font-semibold text-[#1F2937] transition hover:bg-[#F8FAFC] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zed-950"
+          className="flex w-full items-center justify-center gap-3 rounded-[10px] border border-[var(--color-edge)] bg-white py-3 text-sm font-semibold text-[#171717] transition hover:bg-[#FAFAF7] hover:border-[#C0266D]/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C0266D]"
         >
           <span aria-hidden="true" className="font-bold text-base">G</span>
           Continue with Google
         </a>
 
-        <p className="pt-1 text-center text-sm text-[#334155]">
+        <p className="pt-1 text-center text-sm text-[var(--zed-text-body)]">
           {isLogin ? (
             <>
-              New to ZED? <Link className="font-semibold text-soft-sage underline underline-offset-2" href={`/register${next !== "/account" ? `?next=${encodeURIComponent(next)}` : ""}`}>Create an account</Link>
+              New to ZED? <Link className="font-semibold text-[#C0266D] underline underline-offset-2 hover:text-[#4A1F42]" href={`/register${next !== "/account" ? `?next=${encodeURIComponent(next)}` : ""}`}>Create an account</Link>
             </>
           ) : (
             <>
-              Already have an account? <Link className="font-semibold text-soft-sage underline underline-offset-2" href={`/login${next !== "/account" ? `?next=${encodeURIComponent(next)}` : ""}`}>Log in</Link>
+              Already have an account? <Link className="font-semibold text-[#C0266D] underline underline-offset-2 hover:text-[#4A1F42]" href={`/login${next !== "/account" ? `?next=${encodeURIComponent(next)}` : ""}`}>Log in</Link>
             </>
           )}
         </p>
 
         {isLogin && (
           <p className="text-center text-xs">
-            <Link className="text-[#334155] underline underline-offset-2 hover:text-soft-sage" href="/forgot-password">Forgot your password?</Link>
+            <Link className="text-[var(--zed-text-body)] underline underline-offset-2 hover:text-[#C0266D]" href="/forgot-password">Forgot your password?</Link>
           </p>
         )}
       </form>
