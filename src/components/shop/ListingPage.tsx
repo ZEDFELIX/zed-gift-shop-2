@@ -6,6 +6,8 @@ import { listProducts, type ProductListFilters } from "@/lib/data/products";
 import { jsonLdItemList } from "@/lib/seo";
 import { listCategories } from "@/lib/data/catalog";
 import { ProductGrid } from "@/components/shop/ProductGrid";
+import { ShopMobileTools } from "@/components/shop/ShopMobileTools";
+import { FloatingCartBar } from "@/components/cart/FloatingCartBar";
 import { ShopFiltersMenu } from "@/components/shop/ShopFiltersMenu";
 import { Pagination } from "@/components/shop/Pagination";
 import { ShopSections, getShopSectionData, type ShopSection } from "@/components/shop/ShopSections";
@@ -26,6 +28,7 @@ export async function ListingPage({
  filters,
   href,
   sidebar,
+  hero,
 }: {
   title: string;
   eyebrow?: string;
@@ -33,6 +36,7 @@ export async function ListingPage({
   filters: ProductListFilters;
   href: string;
   sidebar?: ReactNode;
+  hero?: ReactNode;
 }) {
   const [result, allCategories] = await Promise.all([
     listProducts(filters),
@@ -105,7 +109,7 @@ export async function ListingPage({
     }));
 
   return (
-    <div className="container-zed bg-[#f7f7f7] py-2 sm:bg-transparent sm:py-5 lg:py-6">
+    <div className="zed-shop-listing zed-catalogue-page container-zed bg-transparent py-2 sm:py-5 lg:py-6">
       {activeFilters.length > 0 && result.items.length > 0 && (
         <script
           type="application/ld+json"
@@ -125,9 +129,10 @@ export async function ListingPage({
       <div className={sidebar ? "lg:flex lg:items-start lg:gap-8" : undefined}>
         {sidebar ? <div className="hidden shrink-0 lg:block lg:w-60 xl:w-64">{sidebar}</div> : null}
         <div className="min-w-0 flex-1">
-          <header className="mb-4 hidden items-end justify-between gap-3 border-b border-[#eee6ed] pb-3 sm:mb-6 sm:flex sm:gap-4 sm:pb-4">
-            <div className="min-w-0 flex-1" />
-            <div className="flex shrink-0 items-center justify-end gap-2">
+          <ShopMobileTools />
+          <header className="zed-catalogue-heading mb-3 flex items-end justify-between gap-3 border-0 pb-1 sm:mb-5 sm:gap-4 sm:pb-2">
+            <div className="min-w-0 flex-1"><p className="mb-1 text-[10px] font-bold uppercase tracking-[.16em] text-[var(--zed-brand-secondary)] sm:text-xs">Zed Gift Shop</p><h1 className="font-display text-xl font-extrabold tracking-tight text-[var(--zed-text-heading)] sm:text-2xl">{title === "Shop All Gifts" ? "Find the perfect gift" : title}</h1></div>
+            <div className="hidden shrink-0 items-center justify-end gap-2 sm:flex">
               <Suspense fallback={null}>
                 <ShopFiltersMenu
                   categories={categories}
@@ -143,25 +148,20 @@ export async function ListingPage({
 
           <div className="mt-0">
             {visibleCategories.length > 0 && (
-              <section aria-label="Browse product categories" className="mb-2 sm:mb-3">
+              <section aria-label="Browse product categories" className="zed-category-rail mb-3 sm:mb-4">
                 <div className="mb-1.5 flex items-center justify-between gap-2">
                   <Link href="/shop" className="shrink-0 text-[9px] font-semibold leading-tight text-[#72952e] hover:underline sm:text-[10px]">View all</Link>
                 </div>
                 <div className="flex snap-x snap-mandatory items-center gap-1.5 overflow-x-auto overscroll-x-contain pb-0 scrollbar-none touch-pan-x sm:gap-2">
                   {visibleCategories.map((category, index) => {
                     const active = filters.category === category.slug;
-                    const tone = index % 3;
-                    const toneClass = tone === 0
-                      ? "bg-[#eef4df] text-[#72952e]"
-                      : tone === 1
-                        ? "bg-[#f8eaf0] text-[#b35a7b]"
-                        : "bg-[#edf0f5] text-[#65748b]";
+                    const toneClass = "bg-[color-mix(in_srgb,var(--zed-brand-secondary,var(--color-plum-800))_12%,white)] text-[var(--zed-brand-secondary,var(--color-plum-800))]";
                     return (
                       <Link
                         key={category.slug}
                         href={`/shop?category=${encodeURIComponent(category.slug)}`}
                         aria-current={active ? "page" : undefined}
-                        className={`flex h-[44px] min-w-[116px] max-w-[145px] shrink-0 snap-start items-center gap-1.5 rounded-md border bg-white px-2 text-left transition-colors sm:h-[48px] sm:min-w-[130px] sm:gap-2 sm:px-2.5 ${active ? "border-[var(--color-rose-500)] ring-1 ring-[var(--color-rose-500)]" : "border-[#e5e5e5] hover:border-[#c9c9c9]"}`}
+                        className={`zed-category-chip flex h-10 min-w-max shrink-0 snap-start items-center gap-2 rounded-full border bg-white/90 px-3 text-left transition-colors sm:h-11 sm:px-4 ${active ? "is-active border-[var(--zed-brand-primary,var(--color-plum-800))] ring-1 ring-[var(--zed-brand-primary,var(--color-plum-800))]" : "border-[var(--zed-store-border)] hover:border-[var(--zed-brand-secondary,var(--color-plum-800))]/40"}`}
                       >
                         <span className={`grid size-7 shrink-0 place-items-center rounded text-[11px] font-black sm:size-8 ${toneClass}`}>
                           {category.displayName.slice(0, 1).toUpperCase()}
@@ -176,6 +176,7 @@ export async function ListingPage({
                 </div>
               </section>
             )}
+            {hero}
             {showSections && <ShopSections sections={sectionData.sections} />}
             {gridItems.length > 0 ? (
               <div className="rounded-2xl bg-transparent p-0 sm:glass-panel sm:p-3">
@@ -195,6 +196,7 @@ export async function ListingPage({
           </div>
         </div>
       </div>
+      <FloatingCartBar />
     </div>
   );
 }

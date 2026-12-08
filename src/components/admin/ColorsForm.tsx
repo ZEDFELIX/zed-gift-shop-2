@@ -18,7 +18,7 @@ function readable(hex: string): string {
 export function ColorsForm({ initial, initialTextColors, initialPageThemes }: Props) {
   const router = useRouter();
   const [colors, setColors] = useState<Record<BrandColorKey, string>>(initial);
-  const [textColors, setTextColors] = useState(initialTextColors ?? { heading: "#171717", body: "#29232B", muted: "#716772", button: "#FFFFFF" });
+  const [textColors, setTextColors] = useState(initialTextColors ?? { heading: "#111111", body: "#171717", muted: "#686868", button: "#FFFFFF" });
   const pageNames = [{ key: "home", label: "Home", path: "/" }, { key: "shop", label: "Shop", path: "/shop" }, { key: "product", label: "Product details", path: "/product" }, { key: "cart", label: "Cart", path: "/cart" }, { key: "checkout", label: "Checkout", path: "/checkout" }, { key: "account", label: "Account", path: "/account" }, { key: "wrap-a-gift", label: "Wrap a Gift", path: "/wrap-a-gift" }, { key: "contact", label: "Contact", path: "/contact" }, { key: "about", label: "About", path: "/about" }, { key: "blog", label: "Blog", path: "/blog" }, { key: "collections", label: "Collections", path: "/collections" }, { key: "cards", label: "Cards", path: "/cards" }, { key: "compare", label: "Compare", path: "/compare" }, { key: "deals", label: "Deals", path: "/deals" }, { key: "faq", label: "FAQ", path: "/faq" }, { key: "gift-builder", label: "Gift Builder", path: "/gift-builder" }, { key: "gift-finder", label: "Gift Finder", path: "/gift-finder" }, { key: "gift-history", label: "Gift History", path: "/gift-history" }, { key: "gifts-under-1000", label: "Gifts Under KSh 1,000", path: "/gifts-under-1000" }, { key: "gifts", label: "Gifts", path: "/gifts" }, { key: "personalized", label: "Personalized", path: "/personalized" }, { key: "policies", label: "Policies", path: "/policies" }, { key: "product-category", label: "Product Categories", path: "/product-category" }, { key: "login", label: "Login", path: "/login" }, { key: "register", label: "Register", path: "/register" }, { key: "search", label: "Search", path: "/search" }, { key: "reviews", label: "Reviews", path: "/reviews" }, { key: "track", label: "Track Order", path: "/track" }, { key: "wholesale", label: "Wholesale", path: "/wholesale" }] ;
   const defaultPage = { background: colors.backgroundColor, text: textColors.body, heading: textColors.heading, primary: colors.primaryColor, button: colors.secondaryColor, buttonText: textColors.button, card: "#FFFFFF" };
   const [pageThemes, setPageThemes] = useState<Record<string, typeof defaultPage>>(() => (initialPageThemes ?? {}) as Record<string, typeof defaultPage>);
@@ -82,20 +82,20 @@ export function ColorsForm({ initial, initialTextColors, initialPageThemes }: Pr
         <p className="mt-1 text-sm text-[#334155]">Apply the approved palette as a starting point, then customise every colour below with the colour picker or HEX value.</p>
         <div className="mt-4 grid gap-3 sm:grid-cols-3">
           {[
-            { name: "Royal Plum", hex: "#6C2D5C", role: "Primary + announcement" },
-            { name: "Midnight Slate", hex: "#263746", role: "Secondary" },
-            { name: "Accent Violet", hex: "#7C3AED", role: "Accent" },
-            { name: "Milk White", hex: "#FAFAF7", role: "Background" },
+            { name: "Magenta", hex: "#E91E63", role: "Primary" },
+            { name: "Deep Burgundy", hex: "#8B0038", role: "Secondary + announcement" },
+            { name: "Orange", hex: "#FF7900", role: "Accent" },
+            { name: "White", hex: "#FFFFFF", role: "Background" },
           ].map((preset) => (
             <button
               key={preset.name}
               type="button"
               onClick={() => {
-                const key = preset.name === "Royal Plum" ? "primaryColor" : preset.name === "Midnight Slate" ? "secondaryColor" : preset.name === "Accent Violet" ? "accentColor" : "backgroundColor";
+                const key = preset.name === "Magenta" ? "primaryColor" : preset.name === "Deep Burgundy" ? "secondaryColor" : preset.name === "Orange" ? "accentColor" : "backgroundColor";
                 set(key, preset.hex);
-                if (preset.name === "Royal Plum") set("announcementColor", preset.hex);
+                if (preset.name === "Deep Burgundy") set("announcementColor", preset.hex);
               }}
-              className="flex items-center gap-3 rounded-xl border border-edge p-3 text-left transition hover:border-[#6C2D5C] hover:bg-panel/50"
+              className="flex items-center gap-3 rounded-xl border border-edge p-3 text-left transition hover:border-[#E91E63] hover:bg-panel/50"
             >
               <span className="size-10 shrink-0 rounded-lg border border-black/10" style={{ backgroundColor: preset.hex }} />
               <span className="min-w-0">
@@ -109,13 +109,13 @@ export function ColorsForm({ initial, initialTextColors, initialPageThemes }: Pr
           type="button"
           onClick={() => setColors((current) => ({
             ...current,
-            primaryColor: "#6C2D5C",
-            secondaryColor: "#263746",
-            backgroundColor: "#FAFAF7",
-            accentColor: "#7C3AED",
-            announcementColor: "#6C2D5C",
+            primaryColor: "#E91E63",
+            secondaryColor: "#8B0038",
+            backgroundColor: "#FFFFFF",
+            accentColor: "#FF7900",
+            announcementColor: "#8B0038",
           }))}
-          className="mt-3 rounded-md bg-[#263746] px-4 py-2 text-xs font-bold text-white transition hover:opacity-90"
+          className="mt-3 rounded-md bg-[#8B0038] px-4 py-2 text-xs font-bold text-white transition hover:opacity-90"
         >
           Apply complete brand palette
         </button>
@@ -215,7 +215,7 @@ export function ColorsForm({ initial, initialTextColors, initialPageThemes }: Pr
             <div className="mt-4 flex flex-wrap gap-2">
               <span
                 className="rounded-md px-4 py-2 text-xs font-bold text-white"
-                style={{ backgroundColor: colors.secondaryColor }}
+                style={{ backgroundColor: colors.primaryColor }}
               >
                 Add to cart
               </span>

@@ -47,11 +47,11 @@ export const DEFAULTS: Record<string, SettingValue> = {
   mapsHref: "https://maps.google.com/",
   mapsEmbed: "",
   whatsappNumber: "254711436169",
-  primaryColor: "#6C2D5C",
-  secondaryColor: "#263746",
-  announcementColor: "#6C2D5C",
-  accentColor: "#7C3AED",
-  backgroundColor: "#FAFAF7",
+  primaryColor: "#E91E63",
+  secondaryColor: "#8B0038",
+  announcementColor: "#8B0038",
+  accentColor: "#FF7900",
+  backgroundColor: "#FFFFFF",
   returnPolicy: "Returns accepted within 30 days of delivery for unworn and undamaged items with original receipt.",
   newsletterEmail: "info@zedgiftshop2.com",
   copyrightText: "Copyright &copy; {year} {storeName}, All rights reserved.",
@@ -81,6 +81,43 @@ export async function getSettings(): Promise<Record<string, SettingValue>> {
       } catch {
         loaded[row.key] = row.value;
       }
+    }
+
+    // Migrate the repository's previous starter palette in memory only.
+    // Custom palettes are preserved; only the exact old default set is replaced.
+    const legacyPalette = {
+      primaryColor: "#6C2D5C",
+      secondaryColor: "#263746",
+      accentColor: "#7C3AED",
+      backgroundColor: "#FAFAF7",
+      announcementColor: "#6C2D5C",
+    };
+    const isLegacyPalette = Object.entries(legacyPalette).every(
+      ([key, value]) => String(loaded[key] ?? "").toUpperCase() === value,
+    );
+    if (isLegacyPalette) {
+      Object.assign(loaded, {
+        primaryColor: "#E91E63",
+        secondaryColor: "#8B0038",
+        accentColor: "#FF7900",
+        backgroundColor: "#FFFFFF",
+        announcementColor: "#8B0038",
+      });
+    }
+
+    const textColors = loaded.textColors as Record<string, unknown> | undefined;
+    if (
+      textColors?.heading === "#171717" &&
+      textColors?.body === "#29232B" &&
+      textColors?.muted === "#716772" &&
+      textColors?.button === "#FFFFFF"
+    ) {
+      loaded.textColors = {
+        heading: "#111111",
+        body: "#171717",
+        muted: "#686868",
+        button: "#FFFFFF",
+      };
     }
     return loaded;
   } catch {
