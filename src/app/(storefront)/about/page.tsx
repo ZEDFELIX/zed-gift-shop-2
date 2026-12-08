@@ -1,7 +1,10 @@
 import { Gift, Package, Heart, Users, Truck } from "lucide-react";
 import Link from "next/link";
 
-export const metadata = { title: "About Us | ZED Gift Shop", description: "ZED Gift Shop is a Nairobi-based gifting studio making personalized, thoughtfully chosen gifts delivered across Kenya." };
+export const metadata = {
+  title: "About Us | ZED Gift Shop",
+  description: "ZED Gift Shop is a Nairobi-based gifting studio making personalized, thoughtfully chosen gifts delivered across Kenya.",
+};
 
 const values = [
   { icon: Heart, title: "Personal, always", body: "Names, engraved messages and custom packaging on request." },
@@ -14,94 +17,134 @@ const OCCASIONS = ["Birthdays", "Weddings", "Ruracio", "Baby showers", "Graduati
 
 export default function AboutPage() {
   return (
-    <div>
-      <div className="bg-zed-950 py-16 text-white">
-        <div className="container-zed">
-          <p className="eyebrow text-white">Our story</p>
-          <h1 className="mt-2 max-w-2xl font-display text-4xl font-black sm:text-5xl">Gifts that say more.</h1>
-          <p className="mt-5 max-w-2xl text-white/75">
-            The best gifts in Kenya were hard to find, and the personal ones took weeks. So we built a faster,
-            more heartfelt way to give.
-          </p>
-        </div>
-      </div>
-
-      <div className="container-zed py-12 sm:py-14">
-        {/* Who we are */}
-        <section className="max-w-3xl">
-          <h2 className="font-display text-2xl font-bold text-[#07111F]">Who we are</h2>
-          <div className="mt-3 space-y-4 leading-relaxed text-[#07111F]">
-            <p>
-              ZED Gift Shop is a Nairobi-based gifting studio. Every order is picked by hand, wrapped with care and
-              personalized to your message - engraved keepsakes, custom mugs, hampers and corporate gift boxes.
-            </p>
-            <p>
-              Same-day delivery in Nairobi and fast, tracked delivery countrywide. One gift or a hundred,
-              when the date matters, it lands on time.
+    <div className="space-y-10">
+      {/* Hero */}
+      <section className="relative isolation isolate rounded-[24px] border border-[var(--color-edge)] bg-white shadow-sm overflow-hidden">
+        <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1543695012-a97d85f903f1?auto=format&fit=crop&w=1200&q=80')] bg-cover bg-center opacity-25" aria-hidden="true" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[color-mix(in_srgb,var(--zed-brand-secondary)_60%,white)] to-[color-mix(in_srgb,var(--zed-brand-secondary)_95%,white)]" />
+        <div className="container-zed relative z-10 px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-24">
+          <div className="max-w-2xl">
+            <p className="eyebrow mb-3">Our story</p>
+            <h1 className="font-display text-3xl sm:text-5xl font-black text-[var(--zed-button-text)] tracking-tight leading-tight mb-6">
+              Gifts that say more.
+            </h1>
+            <p className="text-lg text-[color-mix(in_srgb,var(--zed-button-text)_90%,white)] leading-relaxed">
+              The best gifts in Kenya were hard to find, and the personal ones took weeks. So we built a faster,
+              more heartfelt way to give.
             </p>
           </div>
-        </section>
+        </div>
+      </section>
 
-        {/* Occasions */}
-        <section className="mt-10">
-          <h2 className="font-display text-xl font-bold text-[#07111F]">Made for Kenya&apos;s occasions</h2>
-          <ul className="mt-3 flex flex-wrap gap-2">
-            {OCCASIONS.map((o) => (
-              <li key={o} className="rounded-full bg-white px-3.5 py-1.5 text-sm font-semibold text-[#07111F] shadow-sm">
-                {o}
-              </li>
-            ))}
-          </ul>
-        </section>
+      {/* Who we are */}
+      <section>
+        <div className="flex items-center justify-between mb-6">
+          <div>
+            <h2 className="font-display text-xl sm:text-2xl font-bold text-[var(--zed-text-heading)] tracking-tight">Who we are</h2>
+            <p className="mt-2 text-sm text-[var(--zed-text-muted)]">A Nairobi-based gifting studio built for every occasion.</p>
+          </div>
+        </div>
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {[
+            {
+              title: "Hand-picked quality",
+              body: "Every order is picked by hand, wrapped with care and personalized to your message — engraved keepsakes, custom mugs, hampers and corporate gift boxes.",
+            },
+            {
+              title: "Fast, reliable delivery",
+              body: "Same-day delivery in Nairobi and fast, tracked delivery countrywide. One gift or a hundred, when the date matters, it lands on time.",
+            },
+            {
+              title: "Made for Kenya",
+              body: "Local makers, locally stocked, delivered locally. We understand Kenya&rsquo;s gifting occasions inside and out.",
+            },
+          ].map((v) => (
+            <div key={v.title} className="rounded-[16px] border border-[var(--color-edge)] bg-white p-5 shadow-sm">
+              <p className="font-display font-bold text-[var(--zed-text-heading)]">{v.title}</p>
+              <p className="mt-2 text-sm leading-relaxed text-[var(--zed-text-body)]">{v.body}</p>
+            </div>
+          ))}
+        </div>
+      </section>
 
-        {/* Why ZED */}
-        <section className="mt-10">
-          <h2 className="font-display text-xl font-bold text-[#07111F]">Why shop with ZED</h2>
-          <div className="mt-3 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {values.map((v) => (
-              <div key={v.title} className="glass-card rounded-zed p-5">
-                <span className="grid size-11 place-items-center rounded-zed glass-panel text-deep-olive">
-                  <v.icon className="size-5" />
-                </span>
-                <p className="mt-3 font-display font-bold text-[#07111F]">{v.title}</p>
-                <p className="mt-1.5 text-sm leading-relaxed text-[#334155]">{v.body}</p>
+      {/* Occasions */}
+      <section>
+        <div className="flex items-center justify-between mb-4">
+          <h2 className="font-display text-xl sm:text-2xl font-bold text-[var(--zed-text-heading)] tracking-tight">Made for Kenya&rsquo;s occasions</h2>
+        </div>
+        <ul className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2">
+          {OCCASIONS.map((o) => (
+            <li key={o} className="rounded-[12px] border border-[var(--color-edge)] bg-white px-3 py-2 text-xs font-medium text-[var(--zed-text-body)] text-center hover:bg-[var(--zed-milk-white)] hover:text-[var(--zed-brand-primary)] transition-colors">
+              {o}
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {/* Why ZED */}
+      <section>
+        <div className="flex items-center justify-between mb-6">
+          <h2 className="font-display text-xl sm:text-2xl font-bold text-[var(--zed-text-heading)] tracking-tight">Why shop with ZED</h2>
+        </div>
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {values.map((v) => (
+            <div key={v.title} className="rounded-[16px] border border-[var(--color-edge)] bg-white p-5 shadow-sm">
+              <span className="grid size-10 place-items-center rounded-full bg-[var(--zed-milk-white)] text-[var(--zed-brand-primary)] mb-3">
+                <v.icon className="size-5" />
+              </span>
+              <p className="font-display font-bold text-[var(--zed-text-heading)]">{v.title}</p>
+              <p className="mt-2 text-sm leading-relaxed text-[var(--zed-text-body)]">{v.body}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Next steps */}
+      <section className="mt-8">
+        <ul className="grid gap-3 sm:grid-cols-3">
+          <li>
+            <Link href="/shop" className="flex items-center gap-3 rounded-[14px] border border-[var(--color-edge)] bg-white p-5 hover:border-[var(--zed-brand-primary)] transition-colors">
+              <Package className="size-5 text-[var(--zed-brand-primary)]" />
+              <div>
+                <p className="font-bold text-[var(--zed-text-heading)]">Shop the collection</p>
+                <p className="text-[12px] text-[var(--zed-text-muted)]">Ready-to-gift treasures for every occasion.</p>
               </div>
-            ))}
-          </div>
-        </section>
+            </Link>
+          </li>
+          <li>
+            <Link href="/wholesale" className="flex items-center gap-3 rounded-[14px] border border-[var(--color-edge)] bg-white p-5 hover:border-[var(--zed-brand-primary)] transition-colors">
+              <Users className="size-5 text-[var(--zed-brand-primary)]" />
+              <div>
+                <p className="font-bold text-[var(--zed-text-heading)]">Wholesale &amp; bulk</p>
+                <p className="text-[12px] text-[var(--zed-text-muted)]">10+ pieces per product qualifies for a discount.</p>
+              </div>
+            </Link>
+          </li>
+          <li>
+            <Link href="/cards" className="flex items-center gap-3 rounded-[14px] border border-[var(--color-edge)] bg-white p-5 hover:border-[var(--zed-brand-primary)] transition-colors">
+              <Gift className="size-5 text-[var(--zed-brand-primary)]" />
+              <div>
+                <p className="font-bold text-[var(--zed-text-heading)]">Greeting cards</p>
+                <p className="text-[12px] text-[var(--zed-text-muted)]">Keepsakes written with your own words.</p>
+              </div>
+            </Link>
+          </li>
+        </ul>
+      </section>
 
-        {/* Where to next */}
-        <section className="mt-10">
-          <ul className="mt-3 grid gap-3 sm:grid-cols-3">
-            <li>
-              <Link href="/shop" className="block rounded-zed glass-card p-5 transition-colors hover:border-charcoal/20">
-                <p className="font-display font-bold text-[#07111F]">Shop the collection</p>
-                <p className="mt-1 text-sm text-[#334155]">Ready-to-gift treasures for every occasion.</p>
-              </Link>
-            </li>
-            <li>
-              <Link href="/wholesale" className="block rounded-zed glass-card p-5 transition-colors hover:border-charcoal/20">
-                <p className="font-display font-bold text-[#07111F]">Wholesale & bulk</p>
-                <p className="mt-1 text-sm text-[#334155]">10+ pieces per product qualifies for a discount.</p>
-              </Link>
-            </li>
-            <li>
-              <Link href="/cards" className="block rounded-zed glass-card p-5 transition-colors hover:border-charcoal/20">
-                <p className="font-display font-bold text-[#07111F]">Greeting cards</p>
-                <p className="mt-1 text-sm text-[#334155]">Keepsakes written with your own words.</p>
-              </Link>
-            </li>
-          </ul>
-        </section>
-
-        {/* Contact strip */}
-        <div className="mt-12 flex flex-col items-center gap-3 rounded-zed bg-zed-950 p-8 text-center text-white sm:flex-row sm:justify-center sm:text-left">
-          <div className="flex items-center gap-3">
-            <Gift className="size-6 shrink-0 text-white" />
-            <p className="text-sm">Need a custom gift? We love a challenge.</p>
-          </div>
+      {/* Contact strip */}
+      <section className="mt-8 rounded-[20px] border border-[var(--color-edge)] bg-[var(--zed-brand-secondary)] p-8 text-[var(--zed-button-text)] text-center sm:text-left sm:flex sm:items-center sm:justify-between">
+        <div>
+          <p className="text-xs font-bold uppercase tracking-[0.14em] text-[color-mix(in_srgb,var(--zed-button-text)_80%,white)] mb-1">Need a custom gift?</p>
+          <p className="text-lg font-bold">We love a challenge.</p>
         </div>
-      </div>
+        <Link
+          href="/contact"
+          className="mt-4 sm:mt-0 inline-flex items-center justify-center gap-2 rounded-[12px] border border-white/30 bg-white px-5 py-2.5 text-sm font-bold text-[var(--zed-brand-secondary)] shadow-sm hover:bg-[var(--zed-milk-white)] transition-colors"
+        >
+          Contact us
+        </Link>
+      </section>
     </div>
   );
 }

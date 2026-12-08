@@ -15,7 +15,7 @@ export const metadata = buildMetadata({
 });
 
 function boolParam(value: unknown) {
- return value === "1" || value === "true";
+  return value === "1" || value === "true";
 }
 
 function safePrice(value: string | undefined): number | undefined {
@@ -45,49 +45,49 @@ function parseGoogleReviews(raw: unknown) {
 }
 
 export default async function ShopPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
- const sp = await searchParams;
- const get = (k: string) => {
-  const v = sp[k];
-  return Array.isArray(v) ? v[0] : v;
- };
+  const sp = await searchParams;
+  const get = (k: string) => {
+    const v = sp[k];
+    return Array.isArray(v) ? v[0] : v;
+  };
 
- const filters = {
-  q: get("q")?.trim() ?? "",
-  category: get("category") ?? "",
-  occasion: get("occasion") ?? "",
-  recipient: get("recipient") ?? "",
-  collection: get("collection") ?? "",
-  min: safePrice(get("min")),
-  max: safePrice(get("max")),
-  personalized: boolParam(get("personalized")),
-  flashSale: boolParam(get("flashSale")),
-  deals: boolParam(get("deals")),
-  bestSeller: boolParam(get("bestSeller")),
-  inStock: boolParam(get("inStock")),
-  sort: get("sort") ?? "featured",
-  page: safePage(get("page")),
- } as const;
+  const filters = {
+    q: get("q")?.trim() ?? "",
+    category: get("category") ?? "",
+    occasion: get("occasion") ?? "",
+    recipient: get("recipient") ?? "",
+    collection: get("collection") ?? "",
+    min: safePrice(get("min")),
+    max: safePrice(get("max")),
+    personalized: boolParam(get("personalized")),
+    flashSale: boolParam(get("flashSale")),
+    deals: boolParam(get("deals")),
+    bestSeller: boolParam(get("bestSeller")),
+    inStock: boolParam(get("inStock")),
+    sort: get("sort") ?? "featured",
+    page: safePage(get("page")),
+  } as const;
 
- const deals = await getDealProducts(4);
- const googleRaw = await getSetting("googleReviews");
- const googleReviews = parseGoogleReviews(googleRaw);
- const cards = () => (
-  <>
-    <ProductCategoriesCard />
-    <FeaturedCategoriesCard products={deals} />
-  </>
- );
+  const deals = await getDealProducts(4);
+  const googleRaw = await getSetting("googleReviews").catch(() => null);
+  const googleReviews = parseGoogleReviews(googleRaw);
+  const cards = () => (
+    <>
+      <ProductCategoriesCard />
+      <FeaturedCategoriesCard products={deals} />
+    </>
+  );
 
- return (
-  <>
-    <ListingPage
-     title="Shop All Gifts"
-     filters={{ ...filters }}
-     href="/shop"
-     sidebar={cards()}
-    />
-    <CustomerReviews />
-    {googleReviews.length > 0 && <GoogleReviews reviews={googleReviews} />}
-  </>
- );
+  return (
+    <>
+      <ListingPage
+        title="Shop All Gifts"
+        filters={{ ...filters }}
+        href="/shop"
+        sidebar={cards()}
+      />
+      <CustomerReviews />
+      {googleReviews.length > 0 && <GoogleReviews reviews={googleReviews} />}
+    </>
+  );
 }
