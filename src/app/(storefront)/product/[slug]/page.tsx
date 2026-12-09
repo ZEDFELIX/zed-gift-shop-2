@@ -38,16 +38,31 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 export default async function ProductPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const product = await getProductBySlug(slug);
+  const product = await getProductBySlug(slug).catch(() => null);
   if (!product) notFound();
 
-  const [reviews, wrapOptions, related, categories, whatsappNumber] = await Promise.all([
-    listApprovedReviews(product.id),
-    prisma.giftWrap.findMany({ where: { active: true }, orderBy: { sortOrder: "asc" } }),
-    getRelatedProducts(product.id, product.categories.map((c) => c.categoryId)),
-    Promise.resolve(product.categories.map((c) => c.category)),
-    getSetting("whatsappNumber"),
-  ]);
+  let reviews: any[] = [];
+  let wrapOptions: any[] = [];
+  let related: any[] = [];
+  let categories: any[] = [];
+  let whatsappNumber: string | null = null;
+
+  try {
+    const [r, w, rel, cats, wa] = await Promise.all([
+      listApprovedReviews(product.id).catch(() => []),
+      prisma.giftWrap.findMany({ where: { active: true }, orderBy: { sortOrder: "asc" } }).catch(() => []),
+      getRelatedProducts(product.id, product.categories.map((c) => c.categoryId)).catch(() => []),
+      Promise.resolve(product.categories.map((c) => c.category)),
+      getSetting("whatsappNumber").catch(() => null),
+    ]);
+    reviews = r;
+    wrapOptions = w;
+    related = rel;
+    categories = cats;
+    whatsappNumber = typeof wa === "string" ? wa : null;
+  } catch (dbError) {
+    console.error("Product page database error:", dbError);
+  }
 
   const breakdown = ratingBreakdown(reviews);
   const session = await getSession();

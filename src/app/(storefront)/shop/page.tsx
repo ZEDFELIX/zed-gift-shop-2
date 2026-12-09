@@ -10,6 +10,7 @@ import { ProductGrid } from "@/components/shop/ProductGrid";
 import { ProductCard } from "@/components/product/ProductCard";
 import { FloatingCartBar } from "@/components/cart/FloatingCartBar";
 import { formatKES } from "@/lib/utils";
+import type { ProductCardData } from "@/lib/data/products";
 
 const SORT_LABELS: Record<string, string> = {
   featured: "Featured",
@@ -68,10 +69,36 @@ export default async function ShopPage({ searchParams }: { searchParams: Promise
     page: safePage(get("page")),
   };
 
-  const [result, allCategories] = await Promise.all([
-    listProducts(filters),
-    listCategories(),
-  ]);
+  // Database calls wrapped in try/catch so the shop page loads even if
+  // DATABASE_URL is not configured on the production environment.
+  let result = {
+    items: [] as ProductCardData[],
+    total: 0,
+    page: 1,
+    pages: 1,
+    pageSize: 24,
+    minPrice: 0,
+    maxPrice: 0,
+  };
+  let allCategories: Array<{
+    id: string; slug: string; name: string; description: string | null;
+    image: string | null; kind: string; parentId: string | null;
+    sortOrder: number; active: boolean; seoTitle: string | null;
+    seoDescription: string | null; createdAt: Date; updatedAt: Date;
+    _count: { products: number };
+  }> = [];
+
+  try {
+    const [productsResult, categoriesResult] = await Promise.all([
+      listProducts(filters),
+      listCategories(),
+    ]);
+    result = productsResult;
+    allCategories = categoriesResult;
+  } catch (dbError) {
+    // Database unavailable - render empty shop state gracefully
+    console.error("Shop page database error:", dbError);
+  }
 
   const categories = allCategories
     .filter((c) => c.kind === "CATEGORY" && (c._count.products ?? 0) > 0 && c.parentId === null)
