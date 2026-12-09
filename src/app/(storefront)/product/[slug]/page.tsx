@@ -6,7 +6,7 @@ import Link from "next/link";
 import { ChevronRight, Star, ShieldCheck, Truck, Quote, Gift, ShoppingBag } from "lucide-react";
 import { getProductBySlug, getRelatedProducts, productSeoTitle } from "@/lib/data/products";
 import { getSetting } from "@/lib/data/settings";
-import { listApprovedReviews, ratingBreakdown } from "@/lib/data/reviews";
+import { listApprovedReviews, ratingBreakdown, type ReviewCard } from "@/lib/data/reviews";
 import { getSession } from "@/lib/auth";
 import { buildMetadata, jsonLdBreadcrumb, jsonLdProduct } from "@/lib/seo";
 import { discountPercent, formatKES } from "@/lib/utils";
@@ -19,6 +19,7 @@ import { ReviewActions } from "@/components/reviews/ReviewActions";
 import { NotifyWhenBack } from "@/components/product/NotifyWhenBack";
 import { TrackPageView } from "@/components/analytics/Trackers";
 import { prisma } from "@/lib/prisma";
+import { Prisma } from "@prisma/client";
 import { zed, zedClass } from "@/components/ui/design-system";
 
 export const dynamic = "force-dynamic";
@@ -41,10 +42,12 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
   const product = await getProductBySlug(slug).catch(() => null);
   if (!product) notFound();
 
-  let reviews: any[] = [];
-  let wrapOptions: any[] = [];
-  let related: any[] = [];
-  let categories: any[] = [];
+  let reviews: ReviewCard[] = [];
+  let wrapOptions: Awaited<ReturnType<typeof prisma.giftWrap.findMany>> = [];
+  let related: Prisma.ProductGetPayload<{
+    include: { images: true; variants: true };
+  }>[] = [];
+  let categories: Awaited<ReturnType<typeof prisma.category.findMany>> = [];
   let whatsappNumber: string | null = null;
 
   try {
@@ -347,7 +350,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
                 {r.comment && <p className="mt-1 text-sm leading-relaxed text-[var(--zed-text-body)]">{r.comment}</p>}
                 {r.images.length > 0 && (
                   <div className="mt-3 flex flex-wrap gap-2">
-                    {r.images.map((src, i) => (
+                    {(r.images as string[]).map((src: string, i: number) => (
                       <a key={src} href={src} target="_blank" rel="noopener noreferrer" className="block">
                         <Image
                           src={src}
