@@ -16,7 +16,7 @@ export const metadata = buildMetadata({
 
 export default async function CardsPage() {
   const cards = (
-    await Promise.all(["plantable-seed-card-set", "graduation-memory-keepsake", "leather-card-holder"].map((slug) => getProductBySlug(slug)))
+    await Promise.all(["plantable-seed-card-set", "graduation-memory-keepsake", "leather-card-holder"].map((slug) => getProductBySlug(slug).catch(() => null)))
   ).filter((p) => p !== null);
 
   return (

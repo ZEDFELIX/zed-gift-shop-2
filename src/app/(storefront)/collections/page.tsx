@@ -14,7 +14,7 @@ export const metadata = buildMetadata({
 });
 
 export default async function CollectionsPage() {
- const collections = await listCollections();
+ const collections = await listCollections().catch(() => []);
  return (
  <div className="container-zed py-10 lg:py-14">
  <header className="max-w-2xl">

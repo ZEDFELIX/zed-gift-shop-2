@@ -19,7 +19,7 @@ function loadSavedIds(): Promise<Set<string>> {
   return savedIdsRequest;
 }
 
-export function SaveGiftButton({ productId, productName }: { productId: string; productName: string }) {
+export function SaveGiftButton({ productId, productName, className }: { productId: string; productName: string; className?: string }) {
   const [saved, setSaved] = useState(false);
   const [busy, setBusy] = useState(false);
   const router = useRouter();
@@ -67,7 +67,7 @@ export function SaveGiftButton({ productId, productName }: { productId: string; 
       disabled={busy}
       aria-label={saved ? `Remove ${productName} from saved gifts` : `Save ${productName}`}
       title={saved ? "Remove from saved gifts" : "Save gift"}
-      className="absolute right-2 top-2 z-20 grid size-9 place-items-center rounded-full border border-black/10 bg-white/95 text-[#542447] shadow-sm transition hover:scale-105 hover:bg-white disabled:opacity-60"
+      className={className ?? "absolute right-2 top-2 z-20 grid size-9 place-items-center rounded-full border border-black/10 bg-white/95 text-[#542447] shadow-sm transition hover:scale-105 hover:bg-white disabled:opacity-60"}
     >
       {busy ? <Loader2 className="size-4 animate-spin" /> : <Heart className={`size-4 ${saved ? "fill-current" : ""}`} />}
     </button>

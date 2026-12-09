@@ -38,10 +38,26 @@ export async function ListingPage({
   sidebar?: ReactNode;
   hero?: ReactNode;
 }) {
-  const [result, allCategories] = await Promise.all([
-    listProducts(filters),
-    listCategories(),
-  ]);
+  let result: Awaited<ReturnType<typeof listProducts>> = {
+    items: [],
+    total: 0,
+    page: filters.page ?? 1,
+    pageSize: 24,
+    pages: 1,
+    minPrice: 0,
+    maxPrice: 0,
+  };
+  let allCategories: Awaited<ReturnType<typeof listCategories>> = [];
+
+  try {
+    [result, allCategories] = await Promise.all([
+      listProducts(filters),
+      listCategories(),
+    ]);
+  } catch (dbError) {
+    // Keep catalogue pages usable during a transient database outage.
+    console.error("Listing page database error:", dbError);
+  }
 
   const occasions = allCategories
     .filter((c) => c.kind === "OCCASION")
@@ -96,9 +112,14 @@ export async function ListingPage({
   }
 
   const showSections = activeFilters.length === 0 && result.page <= 1;
-  const sectionData: { sections: ShopSection[]; shownIds: string[] } = showSections
-    ? await getShopSectionData()
-    : { sections: [], shownIds: [] };
+  let sectionData: { sections: ShopSection[]; shownIds: string[] } = { sections: [], shownIds: [] };
+  if (showSections) {
+    try {
+      sectionData = await getShopSectionData();
+    } catch (dbError) {
+      console.error("Listing sections database error:", dbError);
+    }
+  }
   const shownIds = new Set(sectionData.shownIds);
   const gridItems = result.items.filter((p) => !shownIds.has(p.id));
   const visibleCategories = categories

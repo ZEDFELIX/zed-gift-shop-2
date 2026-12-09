@@ -15,7 +15,7 @@ export const metadata = buildMetadata({
 });
 
 export default async function GiftsPage() {
- const giftPages = await listGiftPages();
+ const giftPages = await listGiftPages().catch(() => []);
  const occasions = giftPages.filter((g) => g.kind === "OCCASION");
  const recipients = giftPages.filter((g) => g.kind === "RECIPIENT");
 

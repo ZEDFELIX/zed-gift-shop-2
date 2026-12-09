@@ -26,7 +26,12 @@ export default async function GiftFinderPage({
  if (sp.recipient) filters.recipient = sp.recipient;
  if (sp.occasion) filters.occasion = sp.occasion;
 
- const result = await listProducts(filters as Record<string, string | undefined>);
+ let result: { items: Awaited<ReturnType<typeof listProducts>>["items"]; total: number } = { items: [], total: 0 };
+ try {
+  result = await listProducts(filters as Record<string, string | undefined>);
+ } catch (dbError) {
+  console.error("Gift finder database error:", dbError);
+ }
 
  return (
  <div className="container-zed py-10 lg:py-14">

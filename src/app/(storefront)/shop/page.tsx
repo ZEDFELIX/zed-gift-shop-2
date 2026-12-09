@@ -1,16 +1,15 @@
 import "server-only";
 
 import Link from "next/link";
-import { jsonLdItemList } from "@/lib/seo";
-import { listProducts, type ProductListFilters } from "@/lib/data/products";
+import { listProducts, type ProductListFilters, type ProductCardData } from "@/lib/data/products";
 import { listCategories } from "@/lib/data/catalog";
-import { buildMetadata } from "@/lib/seo";
-import { getSetting } from "@/lib/data/settings";
-import { ProductGrid } from "@/components/shop/ProductGrid";
+import { buildMetadata, jsonLdItemList } from "@/lib/seo";
 import { ProductCard } from "@/components/product/ProductCard";
 import { FloatingCartBar } from "@/components/cart/FloatingCartBar";
+import { ShopSearchHeader } from "@/components/shop/ShopSearchHeader";
+import { ShopToolbar } from "@/components/shop/ShopToolbar";
+import { ShopFiltersMenu } from "@/components/shop/ShopFiltersMenu";
 import { formatKES } from "@/lib/utils";
-import type { ProductCardData } from "@/lib/data/products";
 
 const SORT_LABELS: Record<string, string> = {
   featured: "Featured",
@@ -47,9 +46,9 @@ export const metadata = buildMetadata({
 
 export default async function ShopPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const sp = await searchParams;
-  const get = (k: string) => {
-    const v = sp[k];
-    return Array.isArray(v) ? v[0] : v;
+  const get = (key: string) => {
+    const value = sp[key];
+    return Array.isArray(value) ? value[0] : value;
   };
 
   const filters: ProductListFilters = {
@@ -69,24 +68,16 @@ export default async function ShopPage({ searchParams }: { searchParams: Promise
     page: safePage(get("page")),
   };
 
-  // Database calls wrapped in try/catch so the shop page loads even if
-  // DATABASE_URL is not configured on the production environment.
+  // Database calls are wrapped so the shop still renders a usable page if the
+  // production database is temporarily unreachable.
   let result = {
     items: [] as ProductCardData[],
     total: 0,
     page: 1,
     pages: 1,
     pageSize: 24,
-    minPrice: 0,
-    maxPrice: 0,
   };
-  let allCategories: Array<{
-    id: string; slug: string; name: string; description: string | null;
-    image: string | null; kind: string; parentId: string | null;
-    sortOrder: number; active: boolean; seoTitle: string | null;
-    seoDescription: string | null; createdAt: Date; updatedAt: Date;
-    _count: { products: number };
-  }> = [];
+  let allCategories: Awaited<ReturnType<typeof listCategories>> = [];
 
   try {
     const [productsResult, categoriesResult] = await Promise.all([
@@ -96,17 +87,26 @@ export default async function ShopPage({ searchParams }: { searchParams: Promise
     result = productsResult;
     allCategories = categoriesResult;
   } catch (dbError) {
-    // Database unavailable - render empty shop state gracefully
     console.error("Shop page database error:", dbError);
   }
 
   const categories = allCategories
-    .filter((c) => c.kind === "CATEGORY" && (c._count.products ?? 0) > 0 && c.parentId === null)
+    .filter((category) => category.kind === "CATEGORY" && (category._count.products ?? 0) > 0 && category.parentId === null)
     .map((category) => ({
       ...category,
       count: category._count.products ?? 0,
       displayName: /^jewerly$/i.test(category.name.trim()) ? "Jewellery" : category.name,
     }));
+
+  const occasions = allCategories
+    .filter((category) => category.kind === "OCCASION" && (category._count.products ?? 0) > 0)
+    .map((category) => ({ slug: category.slug, name: category.name, count: category._count.products ?? 0 }));
+
+  const recipients = allCategories
+    .filter((category) => category.kind === "RECIPIENT" && (category._count.products ?? 0) > 0)
+    .map((category) => ({ slug: category.slug, name: category.name, count: category._count.products ?? 0 }));
+
+  const prices = result.items.map((product) => product.price);
 
   const paginationParams = new URLSearchParams();
   const queryValues: Record<string, string | number | boolean | undefined> = {
@@ -132,9 +132,9 @@ export default async function ShopPage({ searchParams }: { searchParams: Promise
 
   const activeFilters = [
     filters.q ? `"${filters.q}"` : undefined,
-    filters.category ? categories.find((c) => c.slug === filters.category)?.displayName ?? filters.category : undefined,
-    filters.occasion ? filters.occasion : undefined,
-    filters.recipient ? filters.recipient : undefined,
+    filters.category ? categories.find((category) => category.slug === filters.category)?.displayName ?? filters.category : undefined,
+    filters.occasion ? occasions.find((occasion) => occasion.slug === filters.occasion)?.name ?? filters.occasion : undefined,
+    filters.recipient ? recipients.find((recipient) => recipient.slug === filters.recipient)?.name ?? filters.recipient : undefined,
     filters.personalized ? "Personalized" : undefined,
     filters.inStock ? "In stock" : undefined,
     filters.flashSale ? "Flash sale" : undefined,
@@ -143,20 +143,20 @@ export default async function ShopPage({ searchParams }: { searchParams: Promise
     filters.sort && filters.sort !== "featured" ? SORT_LABELS[filters.sort] ?? filters.sort : undefined,
     filters.min != null ? `KSh ${filters.min}+` : undefined,
     filters.max != null ? `up to KSh ${filters.max}` : undefined,
-  ].filter(Boolean);
+  ].filter((filter): filter is string => Boolean(filter));
 
   return (
     <div className="zed-shop-page min-h-screen bg-[#F9F9F9]">
-      {activeFilters.length > 0 && result.items.length > 0 && (
+      {result.items.length > 0 && (
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
             __html: JSON.stringify(
               jsonLdItemList(
-                result.items.map((p) => ({
-                  name: p.name,
-                  path: `/product/${p.slug}`,
-                  image: p.images[0]?.url ?? null,
+                result.items.map((product) => ({
+                  name: product.name,
+                  path: `/product/${product.slug}`,
+                  image: product.images[0]?.url ?? null,
                 })),
               ),
             ),
@@ -164,164 +164,81 @@ export default async function ShopPage({ searchParams }: { searchParams: Promise
         />
       )}
 
-      {/* Jumia-style sticky header with search */}
-      <header className="sticky top-0 z-40 w-full bg-white border-b border-[#E6E6E6] shadow-sm">
-        <div className="container-zed px-4 sm:px-6 lg:px-8 py-4">
-          <div className="flex items-center gap-3">
-            <Link href="/" className="flex items-center gap-1">
-              <span className="text-[16px] font-black text-[#C0266D]">Z</span>
-              <span className="text-[12px] font-bold uppercase tracking-wider text-[#4A1F42]">ZED</span>
-            </Link>
-            <div className="flex-1 min-w-0">
-              <form
-                onSubmit={(e) => {
-                  e.preventDefault();
-                }}
-                role="search"
-                className="flex w-full items-center gap-2 rounded-[12px] border border-[#E6E6E6] bg-[#F9F9F9] px-3 py-2.5"
-              >
-                <span className="text-[#C0266D]">
-                  🔍
-                </span>
-                <input
-                  type="search"
-                  placeholder="Search for gifts, prices & brands"
-                  className="w-full min-w-0 bg-transparent text-sm text-[#171717] outline-none placeholder:text-[#888888]"
-                  defaultValue={filters.q || undefined}
-                />
-                <button
-                  type="submit"
-                  className="rounded-[8px] bg-[#C0266D] px-3 py-2 text-[11px] font-bold text-white hover:bg-[#a01e5a] transition-colors"
-                >
-                  Search
-                </button>
-              </form>
-            </div>
-            <div className="flex items-center gap-2">
-              <Link href="/cart" className="relative grid size-10 place-items-center rounded-[10px] border border-[#E6E6E6] bg-white text-[#4A1F42] shadow-sm hover:bg-[#F9F9F9] transition-colors" aria-label="Cart">
-                🛒
-                <span className="absolute -right-1 -top-1 flex size-3 items-center justify-center rounded-full bg-[#C0266D] px-1 text-[8px] font-bold text-white">
-                  0
-                </span>
-              </Link>
-              <Link href="/account" className="grid size-10 place-items-center rounded-[10px] border border-[#E6E6E6] bg-white text-[#4A1F42] shadow-sm hover:bg-[#F9F9F9] transition-colors" aria-label="Account">
-                👤
-              </Link>
-            </div>
-          </div>
-        </div>
-      </header>
+      <ShopSearchHeader initialQuery={filters.q} />
 
-      <main className="container-zed px-4 sm:px-6 lg:px-8 py-6">
-        {/* Page header */}
-        <div className="mb-6 flex items-center justify-between gap-3">
-          <div>
-            <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#C0266D]">All Gifts</p>
-            <h1 className="font-display text-[24px] font-bold text-[#171717] leading-tight">Shop All Gifts</h1>
-          </div>
-          <button
-            onClick={() => window.dispatchEvent(new CustomEvent("zed:toggle-shop-filters"))}
-            className="flex items-center gap-2 rounded-[10px] border border-[#E6E6E6] bg-white px-3 py-2 text-xs font-bold text-[#4A1F42] shadow-sm hover:bg-[#F9F9F9] transition-colors"
-            aria-label="Filters"
-          >
-            🔽 Filters
-          </button>
+      <main className="container-zed px-3 py-5 sm:px-6 sm:py-6 lg:px-8">
+        <div className="mb-5">
+          <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#C0266D]">All Gifts</p>
+          <h1 className="font-display text-[24px] font-bold leading-tight text-[#171717]">Shop All Gifts</h1>
         </div>
 
-        {/* Horizontal category chips */}
-        <section className="mb-6">
-          <div className="flex items-end justify-between gap-2 mb-3">
-            <h2 className="text-[14px] font-bold text-[#171717]">Categories</h2>
-            <Link href="/shop" className="text-[11px] font-bold text-[#C0266D] hover:text-[#a01e5a] transition-colors underline-offset-2 hover:underline">View all &rarr;</Link>
-          </div>
-          <div className="flex snap-x snap-mandatory items-center gap-2 overflow-x-auto overscroll-x-contain pb-1 scrollbar-none touch-pan-x">
-            {categories.map((category) => {
-              const active = filters.category === category.slug;
-              return (
-                <Link
-                  key={category.slug}
-                  href={`/shop?category=${encodeURIComponent(category.slug)}`}
-                  aria-current={active ? "page" : undefined}
-                  className={[
-                    "flex h-11 min-w-max shrink-0 snap-start items-center gap-2 rounded-full border px-3.5 py-2 text-left transition-colors",
-                    active
-                      ? "bg-[#C0266D] border-[#C0266D] text-white shadow-sm"
-                      : "border-[#E6E6E6] bg-white text-[#171717] hover:border-[#C0266D] hover:text-[#C0266D]",
-                  ].join(" ")}
-                >
-                  <span className={`grid size-7 shrink-0 place-items-center rounded-full ${active ? "bg-white text-[#C0266D]" : "bg-[#F9F9F9] text-[#4A1F42]"}`}>
-                    {category.displayName.slice(0, 1).toUpperCase()}
-                  </span>
-                  <span className="min-w-0 flex-1">
-                    <span className="block line-clamp-1 text-[11px] font-bold leading-tight">{category.displayName}</span>
-                    <span className="mt-0.5 block text-[9px] leading-none text-[#888888]">{category.count} {category.count === 1 ? "item" : "items"}</span>
-                  </span>
-                </Link>
-              );
-            })}
-          </div>
-        </section>
+        {categories.length > 0 && (
+          <section className="mb-6">
+            <div className="mb-3 flex items-end justify-between gap-2">
+              <h2 className="text-[14px] font-bold text-[#171717]">Categories</h2>
+              <Link href="/shop" className="text-[11px] font-bold text-[#C0266D] underline-offset-2 transition-colors hover:text-[#a01e5a] hover:underline">View all &rarr;</Link>
+            </div>
+            <div className="scrollbar-none flex snap-x snap-mandatory touch-pan-x items-center gap-2 overflow-x-auto overscroll-x-contain pb-1">
+              {categories.map((category) => {
+                const active = filters.category === category.slug;
+                return (
+                  <Link
+                    key={category.slug}
+                    href={`/shop?category=${encodeURIComponent(category.slug)}`}
+                    aria-current={active ? "page" : undefined}
+                    className={[
+                      "flex h-11 min-w-max shrink-0 snap-start items-center gap-2 rounded-full border px-3.5 py-2 text-left transition-colors",
+                      active
+                        ? "border-[#C0266D] bg-[#C0266D] text-white shadow-sm"
+                        : "border-[#E6E6E6] bg-white text-[#171717] hover:border-[#C0266D] hover:text-[#C0266D]",
+                    ].join(" ")}
+                  >
+                    <span className={`grid size-7 shrink-0 place-items-center rounded-full ${active ? "bg-white text-[#C0266D]" : "bg-[#F9F9F9] text-[#4A1F42]"}`}>
+                      {category.displayName.slice(0, 1).toUpperCase()}
+                    </span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block line-clamp-1 text-[11px] font-bold leading-tight">{category.displayName}</span>
+                      <span className={`mt-0.5 block text-[9px] leading-none ${active ? "text-white/80" : "text-[#888888]"}`}>{category.count} {category.count === 1 ? "item" : "items"}</span>
+                    </span>
+                  </Link>
+                );
+              })}
+            </div>
+          </section>
+        )}
 
-        {/* Deals banner */}
         {filters.sort === "featured" && filters.deals !== true && (
           <section className="mb-6">
-            <div className="relative rounded-[16px] overflow-hidden bg-[#F9F9F9] border border-[#E6E6E6]">
-              <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1543695012-a97d85f903f1?auto=format&fit=crop&w=800&q=80')] bg-cover bg-center opacity-40" aria-hidden="true" />
-              <div className="relative z-10 flex flex-col lg:flex-row items-start lg:items-center gap-4 p-6 sm:p-8">
+            <div className="relative overflow-hidden rounded-[16px] border border-[#E6E6E6] bg-[#4A1F42]">
+              <div
+                className="absolute inset-0 bg-cover bg-center opacity-30"
+                style={{ backgroundImage: "url('https://images.unsplash.com/photo-1543695012-a97d85f903f1?auto=format&fit=crop&w=800&q=80')" }}
+                aria-hidden="true"
+              />
+              <div className="relative z-10 flex flex-col items-start gap-4 p-5 sm:p-8 lg:flex-row lg:items-center">
                 <div className="flex-1">
-                  <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#C0266D] mb-1">Flash Deal</p>
-                  <h2 className="font-display text-[20px] font-bold text-[#171717] leading-tight mb-2">Up to 50% off</h2>
-                  <p className="text-sm text-[#666666] mb-4">Selected gift hampers and personalised items.</p>
-                  <Link href="/shop?deals=1" className="inline-flex items-center gap-1.5 rounded-[8px] bg-[#C0266D] px-4 py-2 text-xs font-bold text-white hover:bg-[#a01e5a] transition-colors">Shop deals &rarr;</Link>
+                  <p className="mb-1 text-xs font-bold uppercase tracking-[0.16em] text-[#F59E0B]">Flash Deal</p>
+                  <h2 className="mb-2 font-display text-[20px] font-bold leading-tight text-white">Up to 50% off</h2>
+                  <p className="mb-4 text-sm text-white/80">Selected gift hampers and personalised items.</p>
+                  <Link href="/shop?deals=1" className="inline-flex items-center gap-1.5 rounded-[8px] bg-[#F59E0B] px-4 py-2 text-xs font-bold text-[#171717] transition-colors hover:bg-[#d97706]">
+                    Shop deals &rarr;
+                  </Link>
                 </div>
               </div>
             </div>
           </section>
         )}
 
-        {/* Sort & Results bar */}
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
-          <div className="flex items-center gap-2">
-            <span className="text-xs text-[#888888]">{result.total} {result.total === 1 ? "item" : "items"}</span>
-            <select
-              defaultValue={filters.sort}
-              className="rounded-[8px] border border-[#E6E6E6] bg-white px-2.5 py-1.5 text-xs font-medium text-[#171717] outline-none focus:border-[#C0266D]"
-              onChange={(e) => {
-                const sp = new URLSearchParams(window.location.search);
-                sp.set("sort", e.target.value);
-                sp.delete("page");
-                window.location.href = `/shop?${sp.toString()}`;
-              }}
-            >
-              {Object.entries(SORT_LABELS).map(([key, label]) => (
-                <option key={key} value={key}>{label}</option>
-              ))}
-            </select>
-          </div>
-          {activeFilters.length > 0 && (
-            <div className="flex flex-wrap gap-1.5">
-              <span className="text-[10px] font-bold text-[#888888]">Filtering by:</span>
-              {activeFilters.map((f, i) => (
-                <span key={i} className="rounded-full border border-[#E6E6E6] bg-[#F9F9F9] px-2 py-1 text-[10px] text-[#4A1F42]">{f}</span>
-              ))}
-              <button
-                onClick={() => {
-                  const sp = new URLSearchParams(window.location.search);
-                  for (const key of ["q", "category", "occasion", "recipient", "collection", "min", "max", "personalized", "inStock", "flashSale", "deals", "bestSeller"]) {
-                    sp.delete(key);
-                  }
-                  sp.set("sort", "featured");
-                  window.location.href = `/shop?${sp.toString()}`;
-                }}
-                className="rounded-full border border-[#E6E6E6] bg-white px-2 py-1 text-[10px] font-bold text-[#C0266D] hover:bg-[#F9F9F9] transition-colors"
-              >
-                Clear
-              </button>
-            </div>
-          )}
-        </div>
+        <ShopToolbar total={result.total} sort={filters.sort ?? "featured"} sortLabels={SORT_LABELS} activeFilters={activeFilters} />
+        <ShopFiltersMenu
+          categories={categories.map((category) => ({ slug: category.slug, name: category.displayName, count: category.count }))}
+          occasions={occasions}
+          recipients={recipients}
+          minPrice={prices.length > 0 ? Math.min(...prices) : 0}
+          maxPrice={prices.length > 0 ? Math.max(...prices) : 0}
+          sortLabels={SORT_LABELS}
+        />
 
-        {/* Product grid - exactly 2 per row on mobile */}
         {result.items.length > 0 ? (
           <>
             <div className="grid min-w-0 grid-cols-2 gap-3 sm:gap-3.5 lg:grid-cols-4 lg:gap-4">
@@ -334,7 +251,7 @@ export default async function ShopPage({ searchParams }: { searchParams: Promise
                 {result.page > 1 && (
                   <Link
                     href={`/shop?${paginationParams.toString()}&page=${result.page - 1}`}
-                    className="rounded-[10px] border border-[#E6E6E6] bg-white px-4 py-2.5 text-sm font-bold text-[#4A1F42] shadow-sm hover:bg-[#F9F9F9] transition-colors"
+                    className="rounded-[10px] border border-[#E6E6E6] bg-white px-4 py-2.5 text-sm font-bold text-[#4A1F42] shadow-sm transition-colors hover:bg-[#F9F9F9]"
                   >
                     Prev
                   </Link>
@@ -343,7 +260,7 @@ export default async function ShopPage({ searchParams }: { searchParams: Promise
                 {result.page < result.pages && (
                   <Link
                     href={`/shop?${paginationParams.toString()}&page=${result.page + 1}`}
-                    className="rounded-[10px] border border-[#E6E6E6] bg-white px-4 py-2.5 text-sm font-bold text-[#4A1F42] shadow-sm hover:bg-[#F9F9F9] transition-colors"
+                    className="rounded-[10px] border border-[#E6E6E6] bg-white px-4 py-2.5 text-sm font-bold text-[#4A1F42] shadow-sm transition-colors hover:bg-[#F9F9F9]"
                   >
                     Next
                   </Link>
@@ -352,13 +269,13 @@ export default async function ShopPage({ searchParams }: { searchParams: Promise
             )}
           </>
         ) : (
-          <div className="rounded-[20px] border border-dashed border-[#E6E6E6] bg-white p-16 sm:p-24 text-center shadow-sm">
+          <div className="rounded-[20px] border border-dashed border-[#E6E6E6] bg-white p-16 text-center shadow-sm sm:p-24">
             <span className="text-[48px]">🔍</span>
             <h2 className="mt-4 font-display text-[20px] font-bold text-[#171717]">No gifts found</h2>
             <p className="mt-2 text-sm text-[#888888]">Try adjusting your search or browse all gifts instead.</p>
             <Link
               href="/shop"
-              className="mt-6 inline-flex items-center justify-center gap-2 rounded-[10px] bg-[#C0266D] px-5 py-2.5 text-sm font-bold text-white hover:bg-[#a01e5a] transition-colors"
+              className="mt-6 inline-flex items-center justify-center gap-2 rounded-[10px] bg-[#C0266D] px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-[#a01e5a]"
             >
               Browse all gifts &rarr;
             </Link>
